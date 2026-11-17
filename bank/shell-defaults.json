@@ -1,0 +1,98 @@
+{
+  "bootstrapParams": {
+    "downstreamEnvironment": "itn01",
+    "downstreamTargetServer": "",
+    "hostId": "21961",
+    "mfeProxyUrl": "/proxyApi",
+    "stubScenario": "StubScenario",
+    "stubScenarioHandledAt": "mfe",
+    "stubUrl": "https://agent-commerce-np-002.cloudapps.telus.com/v1/virtual-api-server/public/stub",
+    "transactionId": "84274a92-7628-474e-8e0e-c2b8082eefab"
+  },
+  "initializeParams": {
+    "accountLevelDetails": {
+      "billingAccountNumber": "70973883",
+      "accountSubType": "R",
+      "accountType": "I",
+      "chargingType": "POST",
+      "firstName": "John",
+      "lastName": "Doe",
+      "provinceStateCode": "BC"
+    },
+    "allowSubscriberSelection": true,
+    "blockPendingOrdersInd": true,
+    "channelId": "CPMS_ORGTYENAME_Dir",
+    "commitOnSwitchPlanButtonClickInd": "false",
+    "cotHomeList": [
+      "6041112222",
+      "602223333"
+    ],
+    "cotMobileList": [
+      "4161112222",
+      "4162223333"
+    ],
+    "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+    "customerId": "VTJGc2RHVmtYMTlpV3RGT1hpL2ZEb3NIVHVzcUZtdHM5b3owdlJRVEt2OD0=",
+    "defaultNumberOfPeople": 2,
+    "enableSingleClickNavigation": true,
+    "marketSegmentId": "9beb6036-e605-4d42-8e7b-767a50eb8141",
+    "mfeBrand": "Telus",
+    "mfeContentfulConfig": {},
+    "mfeExtendedParams": {},
+    "mfeLang": "en",
+    "mfeSnapshotID": "",
+    "mfeTheme": "allium",
+    "mfeUnleashOverrideConfig": {},
+    "operationMode": "ratePlanSelection",
+    "pageTheme": "default",
+    "productFamilyName": "Over the Top",
+    "qualificationAddressLpdsId": "",
+    "quoteId": "",
+    "ratePlanId": "a81cad46-8c3e-4c63-8597-2b9684b18f33",
+    "salesChannel": {
+      "role": "User",
+      "channelContributionCd": "",
+      "channelOrganizationTypeCd": "DL",
+      "channelOrganizationInternalId": "10646945",
+      "channelOrganizationNumber": "01799",
+      "outletAssociatedProvinces": [
+        "ON"
+      ],
+      "loginId": "falcontest148",
+      "salesRepId": "2CBP",
+      "salesRepInternalId": "10646956",
+      "salesRepAssociatedOutlet": [
+        {
+          "outletInternalId": "10650491",
+          "channelOutletId": "1100035490"
+        }
+      ],
+      "salesRepPortalLanguage": "EN"
+    },
+    "showHidePaymentTermButtons": "default",
+    "showRibbon": true,
+    "showSingleSubscriber": true,
+    "subscribers": [
+      {
+        "virtualSubscriberInd": false,
+        "subscriberBusinessGroupId": "377d4c76-0479-492c-9e48-8e87255818e2",
+        "subscriberAlias": "User 1",
+        "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+        "couponCodeDetails": [
+          {
+            "tag": [],
+            "entity": [],
+            "couponCode": "COMBO10",
+            "validationCode": "",
+            "purpose_of_use": []
+          }
+        ]
+      }
+    ],
+    "tmfVersionName": "active",
+    "transactionLevelMaxAllowed": 1,
+    "transactionType": "ACT"
+  },
+  "instanceMode": "simple",
+  "displayMode": "edit"
+}

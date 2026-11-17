@@ -1,0 +1,116 @@
+{
+  "_meta": {
+    "purpose": "Known market segment IDs (green UUID -> province code), read from the MFE and BFF repos.",
+    "generated": "by hand-run script from marketSegmentIdMap in both repos"
+  },
+  "segments": {
+    "9beb6036-e605-4d42-8e7b-767a50eb8141": {
+      "province": "ON",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "6f3360b5-ba90-469a-8f38-d8bc2dcbfae5": {
+      "province": "AB",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "f68ae07a-1940-40f4-b307-f31319249100": {
+      "province": "BC",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "7136083e-347f-4318-b10e-1e4764c7ca57": {
+      "province": "MB",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "5b1cfcb6-0d67-470a-bc6e-65aaaf8a4a83": {
+      "province": "NB",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "614e145e-1a0f-4d9c-8dff-341d16aa8c3f": {
+      "province": "NL",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "a1411463-5e65-476b-abd4-79232fab55e4": {
+      "province": "NT",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "23fc5471-484d-4766-bc71-76aead3587d6": {
+      "province": "QC",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "7c4415e8-c625-439c-9696-402d5ce6bebd": {
+      "province": "YT",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "8a6d896b-ce58-4b03-bc36-948739204ab2": {
+      "province": "SK",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "00fea3c8-48c4-4118-8ee9-038adfe75a53": {
+      "province": "PE",
+      "sources": [
+        "mfe"
+      ]
+    },
+    "1e77cac9-714f-4f1f-90f9-3e2ff5441a0d": {
+      "province": "NV",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "0c67aef6-7a49-40b5-b99d-f83b2c31639d": {
+      "province": "NS",
+      "sources": [
+        "mfe",
+        "bff"
+      ]
+    },
+    "bb08e53d-0f4c-4486-bd0d-5c039a1809ac": {
+      "province": "ON",
+      "sources": [
+        "bff"
+      ]
+    },
+    "451ad0dc-0cd7-44f4-9eb4-05d198316f4c": {
+      "province": "AB",
+      "sources": [
+        "bff"
+      ]
+    },
+    "1cf2d3e3-e270-44e0-a605-2b3a00c505b4": {
+      "province": "BC",
+      "sources": [
+        "bff"
+      ]
+    }
+  }
+}
