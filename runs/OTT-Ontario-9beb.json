@@ -1,0 +1,87 @@
+{
+  "operationMode": "ratePlanSelection",
+  "pageTheme": "default",
+  "defaultNumberOfPeople": 1,
+  "transactionLevelMaxAllowed": 5,
+  "showRibbon": true,
+  "showHidePaymentTermButtons": "default",
+  "allowSubscriberSelection": false,
+  "showSingleSubscriber": false,
+  "tmfVersionName": "active",
+  "customerId": "",
+  "quoteId": "",
+  "mfeLang": "en",
+  "mfeBrand": "Telus",
+  "mfeTheme": "allium",
+  "channelId": "CPMS_CHANNELORGCODE_00032",
+  "subscribers": [
+    {
+      "virtualSubscriberInd": false,
+      "currentActiveSubscriberInd": true,
+      "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787"
+    }
+  ],
+  "salesChannel": {
+    "role": "User",
+    "salesRepId": "2DS2",
+    "assistedChannelInd": false,
+    "salesRepInternalId": "11411361",
+    "channelContributionCd": "",
+    "salesRepPortalLanguage": "EN",
+    "salesRepAssociatedOutlet": [
+      {
+        "channelOutletId": "1100038215",
+        "outletInternalId": "11411955"
+      }
+    ],
+    "channelOrganizationNumber": "00032",
+    "channelOrganizationTypeCd": "Dir",
+    "outletAssociatedProvinces": [
+      "ON"
+    ],
+    "channelOrganizationInternalId": "11411232",
+    "associatedCategories": [
+      {
+        "categoryId": "11395108",
+        "categoryDescEnglish": "SHIP_FROM_WHS_PRIMARY"
+      },
+      {
+        "categoryId": "11395109",
+        "categoryDescEnglish": "SIM_ONLY_SHIP_FROM_WHS"
+      }
+    ]
+  },
+  "marketSegmentId": "9beb6036-e605-4d42-8e7b-767a50eb8141",
+  "productFamilyName": "Over the Top",
+  "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+  "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+  "enableSingleClickNavigation": true,
+  "accountLevelDetails": {
+    "maxSubscriberAllowed": 20,
+    "pendingGreenSubscriberCount": 0,
+    "pendingYellowSubscriberCount": 0,
+    "totalExistingSubscriberCount": 0,
+    "accountType": "I",
+    "accountSubType": "R",
+    "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+    "customerSubSegmentation": null,
+    "chargingType": "POST",
+    "selfServeRegistrationStatus": "New",
+    "provinceStateCode": "ON",
+    "internationalDialingAllowed": true,
+    "internationalRoamingAllowed": true,
+    "totalExistingSubscribers": 0
+  },
+  "mfeContentfulConfig": {
+    "provinceCd": "on"
+  },
+  "ratePlanId": "",
+  "cotMobileList": [],
+  "cotHomeList": [],
+  "mfeUnleashOverrideConfig": {},
+  "transactionType": "ACT",
+  "mfeSnapshotID": "",
+  "qualificationAddressLpdsId": "",
+  "blockPendingOrdersInd": false,
+  "commitOnSwitchPlanButtonClickInd": false
+}

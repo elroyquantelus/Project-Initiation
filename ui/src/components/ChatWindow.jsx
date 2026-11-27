@@ -3,7 +3,7 @@ import ChatInput from './ChatInput.jsx';
 
 const SUGGESTIONS = [
   'Mobility activation in Ontario for a regular customer',
-  'Wireline internet in Quebec for a business customer',
+  'Streaming activation in BC, regular customer, dealer channel',
 ];
 
 export default function ChatWindow({ messages, busy, onSend }) {

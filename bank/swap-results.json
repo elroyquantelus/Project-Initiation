@@ -1,0 +1,270 @@
+{
+  "_meta": {
+    "purpose": "Results of swap experiments on the verified Mobility ON activation kit (mobility-on-regular-act). Each row changed only the listed values and replayed the MFE's BFF request with chain_check.py.",
+    "environment": "itn01",
+    "testedOn": "2026-11-25",
+    "how": "python3 chain_check.py --swap province=XX [--grid]; segment sweep done in a one-off loop over bank/market-segments.json",
+    "reason when no plans": "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No rate plans returned from getProductOfferingQualification call",
+    "note_2026-11-25": "Sales channel samples come from contract/mfe-test-shell.config.json (labels like 'Sales Channel - QC-1100037404').",
+    "mountTestedOn": "2026-11-25, itn01, headless Chrome via swap_mount_test.py",
+    "provinceCodeNote": "Discount rules API (Call 2) accepts AB BC MB NB NF NT NS ON PE PQ SK YT NU. Quebec is PQ there. Shell samples use QC for outletAssociatedProvinces.",
+    "quebecSegmentSearch": {
+      "date": "2026-11-26",
+      "result": "not found",
+      "tried": "Canada 9fd4ad80 and All c3a2d1fd segments (ON and PQ setups, no plans); Quebec 23fc5471 against 20 channel values x 4 customer categories (80 tries, 0 plans); repo and MFE log search found no other Quebec segment ID",
+      "script": "find_segment.py, find_segment2.py",
+      "next": "ask tech lead for a working Quebec Mobility segment, or find a catalog endpoint that lists market segments"
+    },
+    "swapImplementation": {
+      "date": "2026-11-26",
+      "files": "swap_params.py, bank/swap-rules.json",
+      "offered": "channel: dir, dl, ki, rt, idr",
+      "mounted": "dl, idr, ki all MOUNTED OK",
+      "blocked": "province, marketSegment, customerCategory (alone returns 0 plans), transactionType, productType"
+    },
+    "provinceGroupSwap": {
+      "date": "2026-11-26",
+      "offered": "province on/qc/bc for Over the Top kits (moves segment, province code, sales channel)",
+      "mounted": {
+        "ON->BC": 20,
+        "ON->QC": 15,
+        "QC->ON": 8,
+        "QC->BC": 8,
+        "ON->BC + IDR channel": 8
+      },
+      "refused": "Mobility province swaps (only Ontario bb08e53d works for Mobility)",
+      "notTried": "AB and SK segments return Streaming plans but have no sales channel sample, so not offered"
+    }
+  },
+  "baseKit": "mobility-on-regular-act",
+  "rows": [
+    {
+      "change": "none (control)",
+      "plans": 6,
+      "result": "PLANS",
+      "note": "matches the verified run"
+    },
+    {
+      "change": "province fields only: QC",
+      "plans": 6,
+      "result": "PLANS",
+      "note": "province text alone did not change the plan list"
+    },
+    {
+      "change": "province fields only: BC",
+      "plans": 6,
+      "result": "PLANS",
+      "note": "province text alone did not change the plan list"
+    },
+    {
+      "change": "market segment bb08e53d (ON) + channel current (CPMS_CHANNELORGCODE_00032)",
+      "plans": 6,
+      "result": "PLANS",
+      "note": ""
+    },
+    {
+      "change": "market segment bb08e53d (ON) + channel CPMS_ORGTYENAME_Dir",
+      "plans": 6,
+      "result": "PLANS",
+      "note": ""
+    },
+    {
+      "change": "market segment bb08e53d (ON) + channel CPMS_ORGTYENAME_DL",
+      "plans": 18,
+      "result": "PLANS",
+      "note": "channel format changes which plans come back"
+    },
+    {
+      "change": "province ON + market segment 9beb6036, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province AB + market segment 6f3360b5, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province BC + market segment f68ae07a, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province MB + market segment 7136083e, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province NB + market segment 5b1cfcb6, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province NL + market segment 614e145e, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province NT + market segment a1411463, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province QC + market segment 23fc5471, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province YT + market segment 7c4415e8, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province SK + market segment 8a6d896b, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province PE + market segment 00fea3c8, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province NV + market segment 1e77cac9, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province NS + market segment 0c67aef6, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province AB + market segment 451ad0dc, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "province BC + market segment 1cf2d3e3, channel and outlet unchanged",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "POQ returned nothing; channel and outlet in the request are still the Ontario ones"
+    },
+    {
+      "change": "market segment 9beb6036 (ON) + channel CPMS_ORGTYENAME_Dir",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "the other Ontario segment returns nothing for Mobility ACT"
+    },
+    {
+      "change": "QC segment 23fc5471 + channel CPMS_ORGTYENAME_Dir",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": ""
+    },
+    {
+      "change": "market segment 9beb6036 (ON) + channel CPMS_ORGTYENAME_DL",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "the other Ontario segment returns nothing for Mobility ACT"
+    },
+    {
+      "change": "QC segment 23fc5471 + channel CPMS_ORGTYENAME_DL",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": ""
+    },
+    {
+      "change": "QC segment 23fc5471 + QC sales channel sample (org 04517, outlet 1100037404) + channelId CPMS_CHANNELORGCODE_04517",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "sales channel and channel from the shell's own QC sample"
+    },
+    {
+      "change": "same, channelId CPMS_CURRENTCHANNELOUTLETID_1100037404",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": ""
+    },
+    {
+      "change": "same, channelId CPMS_ORGTYENAME_DL",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": ""
+    },
+    {
+      "change": "same, channelId CPMS_ORGTYENAME_Dir",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": ""
+    },
+    {
+      "change": "ON segment bb08e53d + ON sample sales channel (org 01799) + CPMS_CHANNELORGCODE_01799",
+      "plans": 18,
+      "result": "PLANS",
+      "note": "control, works"
+    },
+    {
+      "change": "ON segment bb08e53d + ON sample sales channel + CPMS_CURRENTCHANNELOUTLETID_1100035490",
+      "plans": 18,
+      "result": "PLANS",
+      "note": "control, works"
+    },
+    {
+      "change": "QC channel and sales channel with segment bb08e53d (ON) and customer category d4f04e79",
+      "plans": 18,
+      "result": "PLANS",
+      "note": "plans come back with a Quebec channel, so the segment is what matters here, not the channel"
+    },
+    {
+      "change": "QC channel with each of the 16 known segments x customer categories d4f04e79 and 4cb42447",
+      "plans": 0,
+      "result": "NO PLANS",
+      "note": "only bb08e53d + d4f04e79 returned plans"
+    }
+  ],
+  "mountRows": [
+    {
+      "variant": "control (verified kit)",
+      "mount": "MOUNTED OK",
+      "plans": 6
+    },
+    {
+      "variant": "channelId CPMS_ORGTYENAME_DL",
+      "mount": "MOUNTED OK",
+      "plans": 18
+    },
+    {
+      "variant": "Quebec channel CPMS_CHANNELORGCODE_04517 + QC sales channel sample + province QC, Ontario segment bb08e53d",
+      "mount": "MOUNTED OK",
+      "plans": 18,
+      "note": "discountRules call returned 400: it wants province code PQ for Quebec, not QC. Family discounts silently missing."
+    },
+    {
+      "variant": "same with accountLevelDetails.provinceStateCode = PQ",
+      "mount": "MOUNTED OK",
+      "plans": 18,
+      "note": "no discountRules error"
+    },
+    {
+      "variant": "Quebec channel + QC sales channel + Quebec segment 23fc5471",
+      "mount": "DID NOT MOUNT",
+      "plans": 0,
+      "note": "POQ 422, BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT"
+    }
+  ]
+}

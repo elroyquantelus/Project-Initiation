@@ -15,5 +15,5 @@ const post = (path, body) =>
   request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
 export const askAssistant = (message) => post('/api/chat', { message });
-export const startMount = (kitId) => post('/api/mount', { kitId });
+export const startMount = (kitId, swaps = {}) => post('/api/mount', { kitId, swaps });
 export const getMount = (jobId) => request(`/api/mount/${jobId}`);

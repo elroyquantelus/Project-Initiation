@@ -1,0 +1,121 @@
+{
+  "method": "POST",
+  "url": "http://localhost:3003/proxyApi/getEligibleRatePlans?retrieveFamilyDiscountInd=true&promotionQualificationCallInd=false&optionalPromotionsInd=false",
+  "headers": {
+    "x-mfe-env": "itn01",
+    "x-mfe-current-call-index": "1",
+    "x-mfe-rest-call-id": "U1795722190060I6977",
+    "x-mfe-host-id": "21961",
+    "content-type": "application/json",
+    "x-mfe-stub-key": "getEligibleRatePlans",
+    "x-mfe-transaction-id": "84274a92-7628-474e-8e0e-c2b8082eefab",
+    "x-mfe-stub-scenario": "StubScenario"
+  },
+  "body": {
+    "brandName": "TELUS",
+    "channelId": "CPMS_ORGTYENAME_DL",
+    "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+    "marketSegmentId": "9beb6036-e605-4d42-8e7b-767a50eb8141",
+    "relatedParty": [
+      {
+        "@type": "Customer",
+        "id": "VTJGc2RHVmtYMTlpV3RGT1hpL2ZEb3NIVHVzcUZtdHM5b3owdlJRVEt2OD0=",
+        "role": "Customer"
+      },
+      {
+        "@type": "cotHome",
+        "id": "6041112222",
+        "role": "cotHome"
+      },
+      {
+        "@type": "cotHome",
+        "id": "602223333",
+        "role": "cotHome"
+      },
+      {
+        "@type": "cotMobile",
+        "id": "4161112222",
+        "role": "cotMobile"
+      },
+      {
+        "@type": "cotMobile",
+        "id": "4162223333",
+        "role": "cotMobile"
+      }
+    ],
+    "accountLevelDetails": {
+      "billingAccountNumber": "70973883",
+      "accountSubType": "R",
+      "accountType": "I",
+      "chargingType": "POST",
+      "firstName": "John",
+      "lastName": "Doe",
+      "provinceStateCode": "ON"
+    },
+    "target": [],
+    "productOfferingQualificationItem": [],
+    "note": [],
+    "place": [
+      {
+        "id": "",
+        "role": "service address"
+      }
+    ],
+    "subscribers": [
+      {
+        "virtualSubscriberInd": false,
+        "subscriberBusinessGroupId": "377d4c76-0479-492c-9e48-8e87255818e2",
+        "subscriberAlias": "User 1",
+        "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787",
+        "couponCodeDetails": [
+          {
+            "tag": [],
+            "entity": [],
+            "couponCode": "COMBO10",
+            "validationCode": "",
+            "purpose_of_use": []
+          }
+        ],
+        "ratePlanId": "a81cad46-8c3e-4c63-8597-2b9684b18f33"
+      }
+    ],
+    "tmfVersionName": "active",
+    "salesChannel": {
+      "role": "User",
+      "channelContributionCd": "",
+      "channelOrganizationTypeCd": "DL",
+      "channelOrganizationInternalId": "10646945",
+      "channelOrganizationNumber": "01799",
+      "outletAssociatedProvinces": [
+        "ON"
+      ],
+      "loginId": "falcontest148",
+      "salesRepId": "2CBP",
+      "salesRepInternalId": "10646956",
+      "salesRepAssociatedOutlet": [
+        {
+          "outletInternalId": "10650491",
+          "channelOutletId": "1100035490"
+        }
+      ],
+      "salesRepPortalLanguage": "EN"
+    },
+    "isOriginAddressLpdsInd": false,
+    "productFamilyName": "Over the Top",
+    "transactionTypeCd": "ACT",
+    "contentfulBrandId": "telus",
+    "contentfulLangCd": "en",
+    "productTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787",
+    "contentfulConfigData": {
+      "mnhPromotionGroupIdList": [
+        "6b2fb0dd-c755-413f-baa2-699ee9273caa",
+        "e592727d-fae8-435d-8fe3-18e3ccffba24",
+        "5a45e58b-eae9-4256-88c7-019362a8c71c",
+        "a03e0e17-2757-4c77-a0e7-a0f07f3efe56",
+        "a9f5110b-262b-4e3e-8e0b-a3e9b97b3dc0",
+        "7b46fdfb-ba2f-4b87-afad-9a144441f740",
+        "3cb21374-bfd7-45bd-9c90-a5ca5a63c270"
+      ]
+    }
+  }
+}

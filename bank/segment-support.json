@@ -1,0 +1,122 @@
+{
+  "_meta": {
+    "about": "Which market segments return rate plans for which product type. Plan counts from the real qualification call (BFF replay), itn01, 2026-11-26. 0 = no plans.",
+    "how": "Segments picked from the catalog (those with 30+ offerings in the first 5,000 read), DL channel, Ontario-style request skeleton. Counts depend on channel, so use as a yes/no guide.",
+    "notTested": "Smaller segments and the other provinces' city segments; Mobility with the CPMS_CHANNELORGCODE_00032 channel except bb08e53d (Ontario) which works."
+  },
+  "segments": {
+    "9fd4ad80-38fd-472c-9526-91b1e08d2faf": {
+      "name": "Canada",
+      "offeringsSeen": 3210,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 0
+      }
+    },
+    "f68ae07a-1940-40f4-b307-f31319249100": {
+      "name": "British Columbia",
+      "offeringsSeen": 1063,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 0
+      }
+    },
+    "6f3360b5-ba90-469a-8f38-d8bc2dcbfae5": {
+      "name": "Alberta",
+      "offeringsSeen": 1057,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 0
+      }
+    },
+    "c3a2d1fd-58b8-402e-871a-252e1dd6d7bb": {
+      "name": "All",
+      "offeringsSeen": 308,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 0,
+        "Internet": 0
+      }
+    },
+    "23fc5471-484d-4766-bc71-76aead3587d6": {
+      "name": "Quebec",
+      "offeringsSeen": 271,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 3
+      }
+    },
+    "9beb6036-e605-4d42-8e7b-767a50eb8141": {
+      "name": "Ontario",
+      "offeringsSeen": 74,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 3
+      }
+    },
+    "23e67e02-07cd-4d14-94d7-c538d5a203b3": {
+      "name": "Forborne",
+      "offeringsSeen": 58,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 0,
+        "Internet": 0
+      }
+    },
+    "bfc2ad20-2aa8-8d7b-8f72-b11f1b46636e": {
+      "name": "Boardwalk",
+      "offeringsSeen": 54,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 0,
+        "Internet": 0
+      }
+    },
+    "0f2e55cc-3d5b-4cc4-b100-fe3508604589": {
+      "name": "Urban",
+      "offeringsSeen": 38,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 0,
+        "Internet": 0
+      }
+    },
+    "8a6d896b-ce58-4b03-bc36-948739204ab2": {
+      "name": "Saskatchewan",
+      "offeringsSeen": 35,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 8,
+        "Internet": 0
+      }
+    },
+    "6c7e94bc-8105-49ef-87d5-7ebddbd47d46": {
+      "name": "National Falcon - Quebec",
+      "offeringsSeen": 8,
+      "plans": {
+        "Mobility phone": 0,
+        "Mobility tablet": 0,
+        "Streaming": 0,
+        "Internet": 0
+      }
+    }
+  },
+  "knownMobilityWorking": {
+    "bb08e53d-0f4c-4486-bd0d-5c039a1809ac": "Ontario (BFF map only), channel CPMS_CHANNELORGCODE_00032, 6 plans"
+  }
+}

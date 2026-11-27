@@ -96,6 +96,7 @@ body {
 .why { margin: 12px 0 6px; }
 .verified { margin: 0 0 12px; color: var(--muted); font-size: 0.9rem; }
 .badge { border-radius: 6px; padding: 1px 8px; font-size: 0.78rem; font-weight: 600; }
+.badge-warn { background: var(--warn-bg, #fdf3d8); color: var(--warn, #7a5b00); }
 .badge-ok { background: var(--ok-bg); color: var(--ok); }
 
 /* validation report */

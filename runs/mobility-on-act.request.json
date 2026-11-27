@@ -1,0 +1,123 @@
+{
+  "method": "POST",
+  "url": "http://localhost:3003/proxyApi/getEligibleRatePlans?retrieveFamilyDiscountInd=true&promotionQualificationCallInd=true&optionalPromotionsInd=false",
+  "headers": {
+    "x-mfe-env": "itn01",
+    "x-mfe-current-call-index": "1",
+    "x-mfe-rest-call-id": "U1795625592152I7024",
+    "x-mfe-host-id": "21961",
+    "content-type": "application/json",
+    "x-mfe-stub-key": "getEligibleRatePlans",
+    "x-mfe-transaction-id": "84274a92-7628-474e-8e0e-c2b8082eefab",
+    "x-mfe-stub-scenario": "StubScenario"
+  },
+  "body": {
+    "brandName": "TELUS",
+    "channelId": "CPMS_CHANNELORGCODE_00032",
+    "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+    "marketSegmentId": "bb08e53d-0f4c-4486-bd0d-5c039a1809ac",
+    "relatedParty": [],
+    "accountLevelDetails": {
+      "maxSubscriberAllowed": 20,
+      "pendingGreenSubscriberCount": 0,
+      "pendingYellowSubscriberCount": 0,
+      "totalExistingSubscriberCount": 0,
+      "accountType": "I",
+      "accountSubType": "R",
+      "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+      "customerSubSegmentation": null,
+      "chargingType": "POST",
+      "selfServeRegistrationStatus": "New",
+      "provinceStateCode": "ON",
+      "internationalDialingAllowed": true,
+      "internationalRoamingAllowed": true,
+      "totalExistingSubscribers": 0
+    },
+    "target": [],
+    "productOfferingQualificationItem": [],
+    "note": [
+      {
+        "id": "maxSubscriberAllowed",
+        "text": 20
+      },
+      {
+        "id": "totalExistingSubscribers",
+        "text": 0
+      },
+      {
+        "id": "internationalDialingAllowed",
+        "text": true
+      },
+      {
+        "id": "internationalRoamingAllowed",
+        "text": true
+      },
+      {
+        "id": "preAuthorizedPaymentMethod",
+        "text": "PAD"
+      }
+    ],
+    "place": [
+      {
+        "id": "",
+        "role": "service address"
+      }
+    ],
+    "subscribers": [
+      {
+        "virtualSubscriberInd": false,
+        "currentActiveSubscriberInd": true,
+        "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc"
+      }
+    ],
+    "tmfVersionName": "active",
+    "salesChannel": {
+      "role": "User",
+      "salesRepId": "2DS2",
+      "assistedChannelInd": false,
+      "salesRepInternalId": "11411361",
+      "channelContributionCd": "",
+      "salesRepPortalLanguage": "EN",
+      "salesRepAssociatedOutlet": [
+        {
+          "channelOutletId": "1100038215",
+          "outletInternalId": "11411955"
+        }
+      ],
+      "channelOrganizationNumber": "00032",
+      "channelOrganizationTypeCd": "Dir",
+      "outletAssociatedProvinces": [
+        "ON"
+      ],
+      "channelOrganizationInternalId": "11411232",
+      "associatedCategories": [
+        {
+          "categoryId": "11395108",
+          "categoryDescEnglish": "SHIP_FROM_WHS_PRIMARY"
+        },
+        {
+          "categoryId": "11395109",
+          "categoryDescEnglish": "SIM_ONLY_SHIP_FROM_WHS"
+        }
+      ]
+    },
+    "isOriginAddressLpdsInd": false,
+    "productFamilyName": "Mobility",
+    "transactionTypeCd": "ACT",
+    "contentfulBrandId": "telus",
+    "contentfulLangCd": "en",
+    "contentfulProvinceCd": "on",
+    "productTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+    "contentfulConfigData": {
+      "mnhPromotionGroupIdList": [
+        "6b2fb0dd-c755-413f-baa2-699ee9273caa",
+        "e592727d-fae8-435d-8fe3-18e3ccffba24",
+        "5a45e58b-eae9-4256-88c7-019362a8c71c",
+        "a03e0e17-2757-4c77-a0e7-a0f07f3efe56",
+        "a9f5110b-262b-4e3e-8e0b-a3e9b97b3dc0",
+        "7b46fdfb-ba2f-4b87-afad-9a144441f740",
+        "3cb21374-bfd7-45bd-9c90-a5ca5a63c270"
+      ]
+    }
+  }
+}

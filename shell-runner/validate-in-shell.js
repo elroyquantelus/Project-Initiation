@@ -11,21 +11,34 @@ const fs = require('fs');
 
 const args = process.argv.slice(2);
 const shellFlagAt = args.indexOf('--shell');
-const file = args.find((a, i) => !a.startsWith('--') && (shellFlagAt === -1 || i !== shellFlagAt + 1));
+const capFlagAt = args.indexOf('--capture');
+const file = args.find((a, i) => !a.startsWith('--') && (shellFlagAt === -1 || i !== shellFlagAt + 1) && (capFlagAt === -1 || i !== capFlagAt + 1));
 const headless = args.includes('--headless');
 const autoClose = args.includes('--close');
 const shellUrl = (args.includes('--shell') ? args[args.indexOf('--shell') + 1] : null) || 'http://localhost:3003';
 if (!file) { console.error('Usage: node validate-in-shell.js boxes.json [--headless] [--close]'); process.exit(2); }
+const captureAt = args.indexOf('--capture');
+const capturePath = captureAt === -1 ? null : args[captureAt + 1]; // save the exact request the MFE sends to the BFF
 const boxes = JSON.parse(fs.readFileSync(file, 'utf8'));
 
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless });
   const page = await (await browser.newContext({ viewport: null })).newPage();
   const bff = [];
+  let finishing = false; // set when this script is closing the browser itself
+  // If the tab is closed before the run finishes, stop right away instead of hanging.
+  page.on('close', () => { if (finishing) return; browser.close().catch(() => {}).finally(() => process.exit(0)); });
   page.on('response', async (res) => {
     if (/proxyApi\/(getEligibleRatePlans|getCatalogData)/.test(res.url())) {
       let body = ''; try { body = await res.text(); } catch (e) { /* ignore */ }
       bff.push({ call: res.url().split('/proxyApi/')[1].split('?')[0], status: res.status(), body });
+    }
+  });
+  page.on('request', (req) => {
+    if (capturePath && /proxyApi\/getEligibleRatePlans/.test(req.url())) {
+      const keep = {};
+      for (const [k, v] of Object.entries(req.headers())) if (/^(x-mfe-|env$|target$|content-type$|x-correlation)/i.test(k)) keep[k] = v;
+      fs.writeFileSync(capturePath, JSON.stringify({ method: req.method(), url: req.url(), headers: keep, body: req.postData() ? JSON.parse(req.postData()) : null }, null, 2));
     }
   });
   let dialog = null;
@@ -88,11 +101,19 @@ const boxes = JSON.parse(fs.readFileSync(file, 'utf8'));
   } catch (e) {
     console.log(`\nCould not run in the shell: ${e.message}`);
     console.log(`Is the MFE running at ${shellUrl}?`);
+    finishing = true;
     await browser.close();
     process.exit(2);
   }
 
-  if (autoClose || headless) { await browser.close(); return; }
-  console.log('\nBrowser left open. Close the window to finish.');
-  await new Promise((resolve) => browser.on('disconnected', resolve));
+  if (autoClose || headless) { finishing = true; await browser.close(); return; }
+  console.log('\nBrowser left open. Close the tab to finish.');
+  // Closing the tab (or the window) shuts the whole browser and ends this process.
+  await new Promise((resolve) => {
+    browser.on('disconnected', resolve);
+    page.on('close', resolve);
+  });
+  finishing = true;
+  await browser.close().catch(() => {});
+  process.exit(0);
 })();

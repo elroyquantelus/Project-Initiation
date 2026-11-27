@@ -1709,6 +1709,214 @@
         "tmfVersionName": "active",
         "mfeExtendedParams": {}
       }
+    },
+    {
+      "id": "ott-streaming-on-regular-act",
+      "name": "Streaming (OTT) activation in Ontario, regular customer",
+      "tags": {
+        "province": "ON",
+        "productFamily": "Over the Top",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "verified": true,
+      "verifiedOn": "2026-11-26",
+      "environment": "itn01",
+      "result": "Mounted OK, 20 rate plans",
+      "lastTested": "2026-11-12",
+      "lastResult": "pass",
+      "knownIssues": [
+        "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
+        "channelId uses the CPMS_CHANNELORGCODE_ format, which appears nowhere else in the bank."
+      ],
+      "notes": "Params supplied by the developer and run through the shell on 2026-11-12. ratePlanId is empty, so the shell shows all eligible plans.",
+      "initParams": {
+        "operationMode": "ratePlanSelection",
+        "pageTheme": "default",
+        "defaultNumberOfPeople": 1,
+        "transactionLevelMaxAllowed": 5,
+        "showRibbon": true,
+        "showHidePaymentTermButtons": "default",
+        "allowSubscriberSelection": false,
+        "showSingleSubscriber": false,
+        "tmfVersionName": "active",
+        "customerId": "",
+        "quoteId": "",
+        "mfeLang": "en",
+        "mfeBrand": "Telus",
+        "mfeTheme": "allium",
+        "channelId": "CPMS_CHANNELORGCODE_00032",
+        "subscribers": [
+          {
+            "virtualSubscriberInd": false,
+            "currentActiveSubscriberInd": true,
+            "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787"
+          }
+        ],
+        "salesChannel": {
+          "role": "User",
+          "salesRepId": "2DS2",
+          "assistedChannelInd": false,
+          "salesRepInternalId": "11411361",
+          "channelContributionCd": "",
+          "salesRepPortalLanguage": "EN",
+          "salesRepAssociatedOutlet": [
+            {
+              "channelOutletId": "1100038215",
+              "outletInternalId": "11411955"
+            }
+          ],
+          "channelOrganizationNumber": "00032",
+          "channelOrganizationTypeCd": "Dir",
+          "outletAssociatedProvinces": [
+            "ON"
+          ],
+          "channelOrganizationInternalId": "11411232",
+          "associatedCategories": [
+            {
+              "categoryId": "11395108",
+              "categoryDescEnglish": "SHIP_FROM_WHS_PRIMARY"
+            },
+            {
+              "categoryId": "11395109",
+              "categoryDescEnglish": "SIM_ONLY_SHIP_FROM_WHS"
+            }
+          ]
+        },
+        "marketSegmentId": "9beb6036-e605-4d42-8e7b-767a50eb8141",
+        "productFamilyName": "Over the Top",
+        "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+        "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+        "enableSingleClickNavigation": true,
+        "accountLevelDetails": {
+          "maxSubscriberAllowed": 20,
+          "pendingGreenSubscriberCount": 0,
+          "pendingYellowSubscriberCount": 0,
+          "totalExistingSubscriberCount": 0,
+          "accountType": "I",
+          "accountSubType": "R",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "customerSubSegmentation": null,
+          "chargingType": "POST",
+          "selfServeRegistrationStatus": "New",
+          "provinceStateCode": "ON",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true,
+          "totalExistingSubscribers": 0
+        },
+        "mfeContentfulConfig": {
+          "provinceCd": "on"
+        },
+        "ratePlanId": "",
+        "cotMobileList": [],
+        "cotHomeList": [],
+        "mfeUnleashOverrideConfig": {},
+        "transactionType": "ACT",
+        "mfeSnapshotID": "",
+        "qualificationAddressLpdsId": "",
+        "blockPendingOrdersInd": false,
+        "commitOnSwitchPlanButtonClickInd": false
+      },
+      "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell."
+    },
+    {
+      "id": "ott-streaming-qc-regular-act",
+      "name": "Streaming (OTT) activation in Quebec, regular customer",
+      "tags": {
+        "province": "QC",
+        "productFamily": "Over the Top",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "verified": true,
+      "verifiedOn": "2026-11-26",
+      "environment": "itn01",
+      "result": "Mounted OK, 8 rate plans",
+      "lastTested": "2026-11-12",
+      "lastResult": "pass",
+      "knownIssues": [
+        "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
+        "channelId uses the CPMS_CHANNELORGCODE_ format, which appears nowhere else in the bank."
+      ],
+      "notes": "Params supplied by the developer and run through the shell on 2026-11-12. ratePlanId is empty, so the shell shows all eligible plans.",
+      "initParams": {
+        "operationMode": "ratePlanSelection",
+        "pageTheme": "default",
+        "defaultNumberOfPeople": 1,
+        "transactionLevelMaxAllowed": 5,
+        "showRibbon": true,
+        "showHidePaymentTermButtons": "default",
+        "allowSubscriberSelection": false,
+        "showSingleSubscriber": false,
+        "tmfVersionName": "active",
+        "customerId": "",
+        "quoteId": "",
+        "mfeLang": "en",
+        "mfeBrand": "Telus",
+        "mfeTheme": "allium",
+        "channelId": "CPMS_ORGTYENAME_DL",
+        "subscribers": [
+          {
+            "virtualSubscriberInd": false,
+            "currentActiveSubscriberInd": true,
+            "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787"
+          }
+        ],
+        "salesChannel": {
+          "role": "User",
+          "channelContributionCd": "",
+          "channelOrganizationTypeCd": "DL",
+          "channelOrganizationInternalId": "10122163",
+          "channelOrganizationNumber": "04517",
+          "outletAssociatedProvinces": [
+            "QC"
+          ],
+          "loginId": "bob148dsa",
+          "salesRepId": "5335",
+          "salesRepInternalId": "10157758",
+          "salesRepAssociatedOutlet": [
+            {
+              "outletInternalId": "11769777",
+              "channelOutletId": "1100037404"
+            }
+          ],
+          "salesRepPortalLanguage": "EN"
+        },
+        "marketSegmentId": "23fc5471-484d-4766-bc71-76aead3587d6",
+        "productFamilyName": "Over the Top",
+        "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+        "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+        "enableSingleClickNavigation": true,
+        "accountLevelDetails": {
+          "maxSubscriberAllowed": 20,
+          "pendingGreenSubscriberCount": 0,
+          "pendingYellowSubscriberCount": 0,
+          "totalExistingSubscriberCount": 0,
+          "accountType": "I",
+          "accountSubType": "R",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "customerSubSegmentation": null,
+          "chargingType": "POST",
+          "selfServeRegistrationStatus": "New",
+          "provinceStateCode": "PQ",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true,
+          "totalExistingSubscribers": 0
+        },
+        "mfeContentfulConfig": {
+          "provinceCd": "on"
+        },
+        "ratePlanId": "",
+        "cotMobileList": [],
+        "cotHomeList": [],
+        "mfeUnleashOverrideConfig": {},
+        "transactionType": "ACT",
+        "mfeSnapshotID": "",
+        "qualificationAddressLpdsId": "",
+        "blockPendingOrdersInd": false,
+        "commitOnSwitchPlanButtonClickInd": false
+      },
+      "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell."
     }
   ]
 }

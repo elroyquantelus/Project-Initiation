@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { startMount, getMount } from '../api.js';
 
 // Button that opens Chrome on the test shell and mounts the kit, then shows the shell's verdict.
-export default function MountPanel({ kitId }) {
+export default function MountPanel({ kitId, swaps }) {
   const [state, setState] = useState({ phase: 'idle', lines: [], result: null, error: null });
   const timer = useRef(null);
 
@@ -11,7 +11,7 @@ export default function MountPanel({ kitId }) {
   async function mount() {
     setState({ phase: 'running', lines: [], result: null, error: null });
     try {
-      const { jobId, status, message } = await startMount(kitId);
+      const { jobId, status, message } = await startMount(kitId, swaps);
       if (status === 'error') throw new Error(message);
       poll(jobId);
     } catch (err) {

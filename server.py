@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import ask_llm
+import swap_params
 import validate_params
 
 HERE = Path(__file__).parent
@@ -35,17 +36,19 @@ def handle_chat(message):
     with CHECK_LOCK:
         report = validate_params.run_checks(result["params"])
     result.pop("params")  # the UI never needs the raw params
+    result["swaps"] = result.get("swaps") or {}  # the UI sends these back when mounting
     result["report"] = report
     result["counts"] = count_levels(report)
     return result
 
 
-def handle_mount(kit_id):
+def handle_mount(kit_id, swaps=None):
     bank = json.loads(validate_params.BANK.read_text())
     kit = next((k for k in bank.get("scenarios", []) if k.get("id") == kit_id and k.get("verified")), None)
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
-    boxes = validate_params.build_boxes(kit["initParams"])
+    params, _applied, _refused = swap_params.apply_swaps(kit["initParams"], swaps or {})
+    boxes = validate_params.build_boxes(params)
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
         json.dump(boxes, f)
         boxes_file = f.name
@@ -96,7 +99,7 @@ class Handler(BaseHTTPRequestHandler):
                 return self._send(400, {"status": "error", "message": "Type what you need first."})
             return self._send(200, handle_chat(message))
         if self.path == "/api/mount":
-            return self._send(200, handle_mount(str(body.get("kitId", ""))))
+            return self._send(200, handle_mount(str(body.get("kitId", "")), body.get("swaps") or {}))
         self._send(404, {"status": "error", "message": "Not found"})
 
     def do_GET(self):

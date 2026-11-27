@@ -26,26 +26,41 @@ from pathlib import Path
 from dotenv import load_dotenv
 from openai import OpenAI
 
+import swap_params
+
 HERE = Path(__file__).parent
 BANK = HERE / "bank" / "init-params.bank.json"
 INIT_FILE = HERE / "init_params.json"
 MODEL = "claude-sonnet-4-5"  # same endpoint and model as test.py
 
 SYSTEM = """You help a tester choose a prepared set of test data, called a kit, for a rate plan selection test.
-You are given a list of kits (id, name, tags). Pick the ONE kit that best fits the request.
+You are given a list of kits (id, name, tags, swaps_allowed). Pick the ONE kit that best fits the request.
 
 Rules:
 - Choose only from the kits in the list. Never invent a kit id.
+- A kit for a different product, customer type or transaction type than the request is NOT a fit: return kit_id null.
+- A kit for a different province IS a fit only when that province is in the kit's swaps_allowed; then ask for the province swap. Otherwise return kit_id null.
 - Never write IDs, params or values of any kind. You only return a kit id.
 - If no kit fits the request, return kit_id null and say what is missing. Do not pick a near miss.
-- Reply with JSON only, no other text: {"kit_id": "<id or null>", "reason": "<one short sentence>"}"""
+- You may also ask for swaps: small changes to the kit so it fits the request better. You are given the swap menu
+  (swaps_allowed on the kit you pick: field -> option names). Use only fields and option names from that kit's
+  swaps_allowed. A province swap moves several values together, so prefer a kit that already matches the
+  province, and use a swap when the closest kit differs only in province. Never write IDs or values.
+  Only ask for a swap when the tester named that option. Never replace one option with a different one
+  (for example, never turn "F2F" into "dir"). If the tester names an option that is not in the menu, do not swap.
+- If the request wants something the kit and the menu cannot give (another province, customer type, transaction
+  type, subscriber count, a specific ID...), still pick the closest kit but list each unmet wish in "unmet" in plain
+  words, so the tester is told. Never hide a difference between the request and the kit.
+- Reply with JSON only, no other text:
+  {"kit_id": "<id or null>", "swaps": {"<field>": "<option>"}, "unmet": ["<what was asked but not delivered>"],
+   "reason": "<one short sentence>"}"""
 
 
 def parse_reply(text):
     """The model should return bare JSON, but tolerate a code fence."""
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     try:
-        data = json.loads(text)
+        data, _end = json.JSONDecoder().raw_decode(text[text.index("{"):])  # first JSON object; ignore any chatter after it
     except ValueError:
         return None
     return data if isinstance(data, dict) else None
@@ -76,7 +91,9 @@ def pick_kit(request):
         return {"status": "error", "message": "FUELIX_API_KEY is not set in .env"}
 
     # The LLM sees ids, names and tags only. No params, no IDs, no customer data.
-    catalog = [{"id": k["id"], "name": k["name"], "tags": k.get("tags", {})} for k in verified.values()]
+    # Each kit also carries the swaps that are allowed for its product family (names only, no values).
+    catalog = [{"id": k["id"], "name": k["name"], "tags": k.get("tags", {}),
+                "swaps_allowed": swap_params.menu(k["initParams"].get("productFamilyName"))} for k in verified.values()]
     client = OpenAI(base_url="https://api.fuelix.ai/v1", api_key=api_key)
     try:
         resp = client.chat.completions.create(
@@ -106,7 +123,12 @@ def pick_kit(request):
                 "message": f"The LLM named '{kit_id}', which is not a verified kit in the bank, so I rejected it."}
 
     kit = verified[kit_id]
-    return {"status": "picked", "kit": kit_summary(kit), "reason": reason, "params": kit["initParams"]}
+    swaps = reply.get("swaps") if isinstance(reply.get("swaps"), dict) else {}
+    params, applied, refused = swap_params.apply_swaps(kit["initParams"], swaps, request)
+    unmet = [str(u) for u in reply.get("unmet", [])] if isinstance(reply.get("unmet"), list) else []
+    return {"status": "picked", "kit": kit_summary(kit), "reason": reason, "params": params,
+            "swaps": {a["field"]: a["option"] for a in applied},  # only what was really applied
+            "applied": applied, "refused": refused, "unmet": unmet}
 
 
 def main():
@@ -141,6 +163,12 @@ def main():
     INIT_FILE.write_text(json.dumps(result["params"], indent=2))
     print(f"Picked kit: {kit['id']}\n  {kit['name']}\n  why: {result['reason']}")
     print(f"  verified {kit.get('verifiedOn')} on {kit.get('environment')}: {kit.get('result')}")
+    for a in result["applied"]:
+        print(f"  swapped {a['label']} -> {a['option']} (tested: {a['tested']})")
+    for r in result["refused"]:
+        print(f"  NOT swapped {r['field']}: {r['reason']}")
+    for u in result["unmet"]:
+        print(f"  NOT delivered: {u}")
     print(f"Wrote its params to {INIT_FILE.name}\n")
 
     if args.no_run:
