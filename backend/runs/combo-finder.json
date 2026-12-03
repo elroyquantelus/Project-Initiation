@@ -1,0 +1,722 @@
+[
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "on",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 15,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 15,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "qc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 6,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "streaming",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 8,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "internet",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "regular",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dir",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "dl",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "ki",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "rt",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "province": "bc",
+    "productType": "smarthome",
+    "category": "consumer",
+    "channel": "idr",
+    "plans": 3,
+    "http": 200
+  }
+]

@@ -1,0 +1,258 @@
+{
+  "_meta": {
+    "about": "What the program may swap in a verified kit. The LLM only names a field and an option; code writes the values. Tested 2026-11-26 on itn01 with the Mobility ACT kit (replay + real mount).",
+    "rule": "Only options tested to return plans are offered. Anything in 'blocked' is refused with its reason.",
+    "combos": "runs/combo-finder.json: 90 combos of province x product type x category x channel replayed 2026-12-01. All return plans except BC + Internet."
+  },
+  "swappable": {
+    "channel": {
+      "label": "Sales channel type",
+      "sets": [
+        [
+          "channelId"
+        ]
+      ],
+      "options": {
+        "dir": {
+          "channelId": "CPMS_ORGTYENAME_Dir",
+          "tested": "6 plans",
+          "words": [
+            "dir",
+            "direct"
+          ],
+          "salesChannel.channelOrganizationTypeCd": "Dir"
+        },
+        "dl": {
+          "channelId": "CPMS_ORGTYENAME_DL",
+          "tested": "18 plans, mounted OK",
+          "words": [
+            "dl",
+            "dealer"
+          ],
+          "salesChannel.channelOrganizationTypeCd": "DL"
+        },
+        "ki": {
+          "channelId": "CPMS_ORGTYENAME_KI",
+          "tested": "18 plans",
+          "words": [
+            "ki"
+          ],
+          "salesChannel.channelOrganizationTypeCd": "KI"
+        },
+        "rt": {
+          "channelId": "CPMS_ORGTYENAME_RT",
+          "tested": "8 plans",
+          "words": [
+            "rt"
+          ],
+          "salesChannel.channelOrganizationTypeCd": "RT"
+        },
+        "idr": {
+          "channelId": "CPMS_ORGTYENAME_IDR",
+          "tested": "18 plans",
+          "words": [
+            "idr"
+          ],
+          "salesChannel.channelOrganizationTypeCd": "IDR"
+        }
+      }
+    },
+    "province": {
+      "label": "Province (moves segment, province code and sales channel together)",
+      "options": {
+        "on": {
+          "words": [
+            "on",
+            "ontario"
+          ],
+          "families": [
+            "Over the Top"
+          ],
+          "marketSegmentId": "9beb6036-e605-4d42-8e7b-767a50eb8141",
+          "accountLevelDetails.provinceStateCode": "ON",
+          "salesChannel": {
+            "role": "User",
+            "channelContributionCd": "",
+            "channelOrganizationTypeCd": "DL",
+            "channelOrganizationInternalId": "10646945",
+            "channelOrganizationNumber": "01799",
+            "outletAssociatedProvinces": [
+              "ON"
+            ],
+            "loginId": "falcontest148",
+            "salesRepId": "2CBP",
+            "salesRepInternalId": "10646956",
+            "salesRepAssociatedOutlet": [
+              {
+                "outletInternalId": "10650491",
+                "channelOutletId": "1100035490"
+              }
+            ],
+            "salesRepPortalLanguage": "EN"
+          },
+          "tested": "Streaming (OTT): mounted OK in the test shell (itn01, 2026-11-26)",
+          "mfeContentfulConfig.provinceCd": "on",
+          "channelId": "CPMS_ORGTYENAME_DL"
+        },
+        "qc": {
+          "words": [
+            "qc",
+            "quebec",
+            "québec",
+            "pq"
+          ],
+          "families": [
+            "Over the Top"
+          ],
+          "marketSegmentId": "23fc5471-484d-4766-bc71-76aead3587d6",
+          "accountLevelDetails.provinceStateCode": "PQ",
+          "salesChannel": {
+            "role": "User",
+            "channelContributionCd": "",
+            "channelOrganizationTypeCd": "DL",
+            "channelOrganizationInternalId": "10122163",
+            "channelOrganizationNumber": "04517",
+            "outletAssociatedProvinces": [
+              "QC"
+            ],
+            "loginId": "bob148dsa",
+            "salesRepId": "5335",
+            "salesRepInternalId": "10157758",
+            "salesRepAssociatedOutlet": [
+              {
+                "outletInternalId": "11769777",
+                "channelOutletId": "1100037404"
+              }
+            ],
+            "salesRepPortalLanguage": "EN"
+          },
+          "tested": "Streaming (OTT): mounted OK in the test shell (itn01, 2026-11-26)",
+          "mfeContentfulConfig.provinceCd": "qc",
+          "channelId": "CPMS_ORGTYENAME_DL"
+        },
+        "bc": {
+          "words": [
+            "bc",
+            "british columbia"
+          ],
+          "families": [
+            "Over the Top"
+          ],
+          "marketSegmentId": "f68ae07a-1940-40f4-b307-f31319249100",
+          "accountLevelDetails.provinceStateCode": "BC",
+          "salesChannel": {
+            "role": "User",
+            "channelContributionCd": "",
+            "channelOrganizationTypeCd": "DL",
+            "channelOrganizationInternalId": "10122163",
+            "channelOrganizationNumber": "04517",
+            "outletAssociatedProvinces": [
+              "BC"
+            ],
+            "loginId": "bob148dsa",
+            "salesRepId": "5335",
+            "salesRepInternalId": "10157758",
+            "salesRepAssociatedOutlet": [
+              {
+                "outletInternalId": "10122167",
+                "channelOutletId": "0000029199"
+              }
+            ],
+            "salesRepPortalLanguage": "EN"
+          },
+          "tested": "Streaming (OTT): mounted OK in the test shell (itn01, 2026-11-26)",
+          "mfeContentfulConfig.provinceCd": "bc",
+          "channelId": "CPMS_ORGTYENAME_DL"
+        }
+      },
+      "note": "Quebec is written PQ because the discount rules API rejects QC. Only offered for Over the Top (Streaming) kits. Mobility is not here: only Ontario's bb08e53d works for Mobility."
+    },
+    "customerCategory": {
+      "label": "Customer category",
+      "options": {
+        "regular": {
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "words": [
+            "regular"
+          ],
+          "families": [
+            "Over the Top"
+          ],
+          "tested": "Streaming Ontario: 20 plans (replay, itn01, 2026-12-01)",
+          "accountLevelDetails.customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb"
+        },
+        "consumer": {
+          "customerCategoryId": "4cb42447-b89e-4cc0-bb47-2b00fac2767e",
+          "words": [
+            "consumer"
+          ],
+          "families": [
+            "Over the Top"
+          ],
+          "tested": "Streaming Ontario: mounted OK, 20 plans (itn01, 2026-12-01)",
+          "accountLevelDetails.customerCategoryId": "4cb42447-b89e-4cc0-bb47-2b00fac2767e"
+        }
+      },
+      "note": "Employee and Business returned 0 plans on Streaming, so they are not offered."
+    },
+    "productType": {
+      "label": "Product type (moves product type id and family name together)",
+      "note": "Only Ontario and Quebec checked. Do not combine Internet or SmartHome with BC. Mobility is not offered: it only returns plans in the Ontario segment bb08e53d.",
+      "options": {
+        "streaming": {
+          "subscribers.0.selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787",
+          "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787",
+          "productFamilyName": "Over the Top",
+          "words": [
+            "streaming",
+            "stream",
+            "ott",
+            "over the top"
+          ],
+          "tested": "Streaming: mounted OK, 20 plans (itn01, 2026-12-01)",
+          "families": [
+            "Over the Top"
+          ]
+        },
+        "internet": {
+          "subscribers.0.selectedProductTypeId": "f5c549e6-1cb1-490e-8b70-aca0f90aee9c",
+          "selectedProductTypeId": "f5c549e6-1cb1-490e-8b70-aca0f90aee9c",
+          "productFamilyName": "Wireline",
+          "words": [
+            "internet"
+          ],
+          "tested": "Internet: mounted OK, 3 plans in Ontario and Quebec (itn01, 2026-12-01)",
+          "families": [
+            "Over the Top"
+          ]
+        },
+        "smarthome": {
+          "subscribers.0.selectedProductTypeId": "d7beb593-0e0f-4c9b-ae49-089e4e38d949",
+          "selectedProductTypeId": "d7beb593-0e0f-4c9b-ae49-089e4e38d949",
+          "productFamilyName": "SmartHome",
+          "words": [
+            "smarthome",
+            "smart home"
+          ],
+          "tested": "SmartHome: mounted OK, 2 plans in Ontario, but BFF warns it cannot get the default term (itn01, 2026-12-01)",
+          "families": [
+            "Over the Top"
+          ]
+        }
+      }
+    }
+  },
+  "blocked": {
+    "marketSegment": "The market segment is only changed as part of a province swap, never on its own.",
+    "transactionType": "Not tested yet. Other transaction types need other fields."
+  },
+  "incompatible": [
+    {
+      "if": {
+        "province": "bc",
+        "productType": "internet"
+      },
+      "reason": "Internet has no plans in BC (replay returned 0 plans, itn01, 2026-12-01). Use Ontario or Quebec."
+    }
+  ]
+}

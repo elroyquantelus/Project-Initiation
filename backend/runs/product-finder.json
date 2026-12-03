@@ -1,0 +1,282 @@
+[
+  {
+    "seg": "ON",
+    "type": "internet",
+    "family": "Over the Top",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "internet",
+    "family": "Wireline",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "internet",
+    "family": "SmartHome",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "internet",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "internet",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "security",
+    "family": "Over the Top",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "ON",
+    "type": "security",
+    "family": "Wireline",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "ON",
+    "type": "security",
+    "family": "SmartHome",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "ON",
+    "type": "security",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "security",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "smarthome",
+    "family": "Over the Top",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "smarthome",
+    "family": "Wireline",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "smarthome",
+    "family": "SmartHome",
+    "plans": 2,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "smarthome",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "smarthome",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "streaming",
+    "family": "Over the Top",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "streaming",
+    "family": "Wireline",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "streaming",
+    "family": "SmartHome",
+    "plans": 20,
+    "http": 200
+  },
+  {
+    "seg": "ON",
+    "type": "streaming",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "ON",
+    "type": "streaming",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "internet",
+    "family": "Over the Top",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "internet",
+    "family": "Wireline",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "internet",
+    "family": "SmartHome",
+    "plans": 0,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "internet",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "internet",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "security",
+    "family": "Over the Top",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "QC",
+    "type": "security",
+    "family": "Wireline",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "QC",
+    "type": "security",
+    "family": "SmartHome",
+    "plans": null,
+    "http": 500
+  },
+  {
+    "seg": "QC",
+    "type": "security",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "security",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "smarthome",
+    "family": "Over the Top",
+    "plans": 4,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "smarthome",
+    "family": "Wireline",
+    "plans": 4,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "smarthome",
+    "family": "SmartHome",
+    "plans": 3,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "smarthome",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "smarthome",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "streaming",
+    "family": "Over the Top",
+    "plans": 15,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "streaming",
+    "family": "Wireline",
+    "plans": 15,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "streaming",
+    "family": "SmartHome",
+    "plans": 15,
+    "http": 200
+  },
+  {
+    "seg": "QC",
+    "type": "streaming",
+    "family": "Internet",
+    "plans": null,
+    "http": 400
+  },
+  {
+    "seg": "QC",
+    "type": "streaming",
+    "family": "Security",
+    "plans": null,
+    "http": 400
+  }
+]

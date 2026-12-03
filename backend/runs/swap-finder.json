@@ -1,0 +1,162 @@
+[
+  {
+    "category": "regular",
+    "transaction": "ACT",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 2.1,
+    "ok": true
+  },
+  {
+    "category": "regular",
+    "transaction": "RENEW",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 2.1,
+    "ok": true
+  },
+  {
+    "category": "regular",
+    "transaction": "AAL",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 2.0,
+    "ok": true
+  },
+  {
+    "category": "regular",
+    "transaction": "CHANGE",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 1.7,
+    "ok": true
+  },
+  {
+    "category": "consumer",
+    "transaction": "ACT",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 1.7,
+    "ok": true
+  },
+  {
+    "category": "consumer",
+    "transaction": "RENEW",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 1.7,
+    "ok": true
+  },
+  {
+    "category": "consumer",
+    "transaction": "AAL",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 1.7,
+    "ok": true
+  },
+  {
+    "category": "consumer",
+    "transaction": "CHANGE",
+    "http": 200,
+    "plans": 20,
+    "alerts": [],
+    "secs": 2.1,
+    "ok": true
+  },
+  {
+    "category": "employee",
+    "transaction": "ACT",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "employee",
+    "transaction": "RENEW",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "employee",
+    "transaction": "AAL",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.2,
+    "ok": false
+  },
+  {
+    "category": "employee",
+    "transaction": "CHANGE",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "business",
+    "transaction": "ACT",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "business",
+    "transaction": "RENEW",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "business",
+    "transaction": "AAL",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.3,
+    "ok": false
+  },
+  {
+    "category": "business",
+    "transaction": "CHANGE",
+    "http": 200,
+    "plans": 0,
+    "alerts": [
+      "BFF-NO-ELIGIBLE-RATE-PLANS-FOUND-ALERT: No Rate Plans Found. Cause: No qualified rate plan returned from getProductOfferingQualification call"
+    ],
+    "secs": 0.2,
+    "ok": false
+  }
+]

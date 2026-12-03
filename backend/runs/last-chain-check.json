@@ -1,0 +1,10 @@
+[
+  {
+    "label": "unchanged (verified kit)",
+    "http": 200,
+    "plans": 6,
+    "alerts": [],
+    "secs": 2.2,
+    "verdict": "PLANS"
+  }
+]
