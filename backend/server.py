@@ -16,6 +16,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
 import ask_llm
+import capture
 import swap_params
 import validate_params
 from paths import SHELL_RUNNER
@@ -67,7 +68,7 @@ def handle_retest(kit_id):
     """Mount the kit unchanged in a headless Chrome. On a pass, stamp today's date on the kit."""
     import datetime
     bank = json.loads(validate_params.BANK.read_text())
-    kit = next((k for k in bank["scenarios"] if k["id"] == kit_id and k.get("verified")), None)
+    kit = next((k for k in bank["scenarios"] if k["id"] == kit_id and (k.get("verified") or k.get("status") == "stale")), None)
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
@@ -80,8 +81,9 @@ def handle_retest(kit_id):
     result = next((l for l in out.splitlines() if l.startswith("RESULT:")), "RESULT: no answer from the shell")
     ok = "MOUNTED OK" in result
     if ok:
-        kit["verifiedOn"] = datetime.date.today().isoformat()
+        kit["verifiedOn"] = kit["lastTested"] = datetime.date.today().isoformat()
         kit["result"] = result.replace("RESULT: ", "")
+        kit["verified"], kit["status"] = True, "ok"
         validate_params.BANK.write_text(json.dumps(bank, indent=2, ensure_ascii=False))
     return {"status": "ok" if ok else "failed", "result": result.replace("RESULT: ", ""), "verifiedOn": kit.get("verifiedOn")}
 
@@ -145,6 +147,12 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/api/retest":
             with CHECK_LOCK:
                 return self._send(200, handle_retest(str(body.get("kitId", ""))))
+        if self.path == "/api/capture":
+            try:
+                with CHECK_LOCK:
+                    return self._send(200, capture.capture(body.get("bootstrap"), body.get("initialize")))
+            except ValueError as e:
+                return self._send(400, {"status": "error", "message": str(e)})
         if self.path == "/api/mount":
             return self._send(200, handle_mount(str(body.get("kitId", "")), body.get("swaps") or {}))
         self._send(404, {"status": "error", "message": "Not found"})

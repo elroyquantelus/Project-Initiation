@@ -24,6 +24,7 @@ import sys
 import tempfile
 from pathlib import Path
 
+import freshness
 from paths import BANK_DIR, RUNS_DIR, SHELL_RUNNER
 
 BANK = BANK_DIR / "init-params.bank.json"
@@ -85,6 +86,19 @@ def build_known(bank, defaults, segments):
     return known
 
 
+def build_freshness(bank):
+    """value -> sentence, for known IDs whose last test is too old or failed. Untested entries stay quiet."""
+    limit, out = freshness.max_age(bank), {}
+    for section in ("initialize", "bootstrap"):
+        for options in bank[section].values():
+            for o in options:
+                note = freshness.problem(o, limit)
+                if note:
+                    for s in flatten_strings(norm(o["value"]), set()):
+                        out.setdefault(s, note)
+    return out
+
+
 def type_name(v):
     return "null" if v is None else type(v).__name__
 
@@ -144,14 +158,16 @@ def check_mfe_rules(p):
         add("INFO", "ratePlanId", "empty (fine for plain ratePlanSelection)")
 
 
-def check_ids(p, known, segments, strict):
+def check_ids(p, known, segments, strict, fresh=None):
     level = "ERROR" if strict else "WARN"
 
     def one(field, value):
         if not value:
             return
         src = known.get(value)
-        if src:
+        if src and fresh and fresh.get(value):
+            add("WARN", field, f"known ({src}) but {fresh[value]}. Run recheck.py")
+        elif src:
             add("OK", field, f"known: {src}")
         else:
             add(level, field, f"'{value}' is NOT in the bank. Do not trust it until someone has seen it work")
@@ -214,7 +230,7 @@ def run_checks(p, strict=False):
 
     check_structure(p, defaults_init, bank)
     check_mfe_rules(p)
-    check_ids(p, known, segments, strict)
+    check_ids(p, known, segments, strict, build_freshness(bank))
     check_pairing(p, segments)
 
     filled = [k for k in defaults_init if k not in p]

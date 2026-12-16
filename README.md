@@ -10,6 +10,8 @@ backend/
   ask_llm.py       LLM picks a kit and names swaps
   swap_params.py   swap rules engine and gates
   validate_params.py  file checks, then mounts in the shell
+  recheck.py       re-tests IDs and kits older than the age limit and stamps them
+  freshness.py     age rules shared by recheck.py and the file checks
   paths.py         project paths
   bank/            kits, swap rules, known IDs, shell defaults
   research/        one-off scripts that replay captures against the BFF to find what works
@@ -51,6 +53,28 @@ venv/bin/python ask_llm.py "Mobility activation in Ontario for a regular custome
 venv/bin/python validate_params.py                                                           # check + mount runs/init_params.json
 venv/bin/python -m tests.test_battery --mount                                                 # 16 prompts, real mounts
 ```
+
+## Keeping IDs fresh
+
+Every ID in the bank (customer category, market segment, channel, product type) carries `environment`, `status`, `lastTested`, `result` and `testedWith`. The age limit is `_meta.maxAgeDays` in the bank (7). The file checks warn on any ID older than that or marked stale.
+
+```bash
+venv/bin/python recheck.py --dry-run   # what is due
+venv/bin/python recheck.py             # re-test what is due (needs shell 3003 + BFF 3903)
+venv/bin/python recheck.py --all       # re-test everything
+```
+
+`stale` means it had plans last time and has none now. A failed kit is marked stale and the picker stops offering it. The re-test button on the card brings it back after a pass. Results go to `runs/recheck-report.json`.
+
+## Asking for a value
+
+Devs often ask for one value, not a scenario: "give me a plan ID that qualifies", "use plan id <id>", "quote id <id>". The AI picks a kit (the first verified kit if none is named) and the code fills in the value:
+
+- **Plan ID, "qualified":** taken from the bank list `initialize.ratePlanProductOfferingId`, only if it qualified for the kit's exact product type, segment, channel and customer category and is fresh. If there is none, the swap is refused with a reason.
+- **Plan ID or quote ID, "typed":** only an ID written in the request. It is not verified, and the card says so.
+- Quote IDs expire and the bank cannot create them. A mount passing does not prove a quote ID is good.
+
+`venv/bin/python plan_ids.py` collects plan IDs from the BFF. `recheck.py` runs it when the list is empty or older than the age limit.
 
 ## Research scripts
 

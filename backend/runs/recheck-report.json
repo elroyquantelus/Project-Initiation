@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-16",
+  "limitDays": 7,
+  "ids": [
+    {
+      "field": "customerCategoryId",
+      "label": "Customer Category - Regular",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "customerCategoryId",
+      "label": "Customer Category - Consumer",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "customerCategoryId",
+      "label": "Customer Category - TELUS Employee",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "customerCategoryId",
+      "label": "Customer Category - Business",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - ON",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Canada",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - AB",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Calgary_AB",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - BC",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Vancouver_BC",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Manitoba",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - New Brunswik",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - New Foundland",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - NT",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Nova Scotia",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - NV",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - PEI",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Quebec",
+      "plans": 15,
+      "before": 15,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - SK",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - Yukon",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "marketSegmentId",
+      "label": "Market Segment - All",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - Dir",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - ALL",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - F2F",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - DL",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - IOTA",
+      "plans": 9,
+      "before": 9,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - KI",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - XDL",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - RT",
+      "plans": 6,
+      "before": 6,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - TIA",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - CBCC",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - IDR",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - Dir Outlet AB",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - CBCC Outlet CAL-AB",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - DL Outlet BC",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - DL Outlet ON",
+      "plans": 8,
+      "before": 8,
+      "status": "ok"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - DL Outlet QC",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - DL Outlet NF",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "channelId",
+      "label": "Channel - IDR Outlet ON",
+      "plans": 0,
+      "before": 0,
+      "status": "no-plans"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - Streaming (Stream+)",
+      "plans": 20,
+      "before": 20,
+      "status": "ok"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - Internet",
+      "plans": 1,
+      "before": 3,
+      "status": "ok"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - SmartHome",
+      "plans": 0,
+      "before": 2,
+      "status": "stale"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - Security",
+      "plans": null,
+      "before": null,
+      "status": "error"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - Mobility Smart Phone",
+      "plans": 6,
+      "before": 6,
+      "status": "ok"
+    },
+    {
+      "field": "selectedProductTypeId",
+      "label": "Product Type - Mobility Tablet",
+      "plans": 1,
+      "before": 1,
+      "status": "ok"
+    }
+  ]
+}

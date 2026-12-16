@@ -10,10 +10,16 @@ nested value. An option can be limited to product families ("families"); on any 
 import copy, json, re
 from pathlib import Path
 
+import freshness
 from paths import BANK_DIR
 
 RULES = BANK_DIR / "swap-rules.json"
 META_KEYS = ("tested", "words", "families")
+BANK = BANK_DIR / "init-params.bank.json"
+UUID = r"[0-9a-fA-F]{8}(?:-[0-9a-fA-F]{4}){3}-[0-9a-fA-F]{12}"
+# Fields whose value does not come from swap-rules.json: path to write, and the words that must come before a typed value.
+SOURCED = {"ratePlanProductOfferingId": ("subscribers.0.ratePlanProductOfferingId", r"(?:plan|offering)\s*(?:product\s*)?(?:offering\s*)?id"),
+           "quoteId": ("quoteId", r"quote\s*(?:id)?")}
 
 
 def load_rules():
@@ -58,6 +64,26 @@ def _current(params, rules, field):
     return None
 
 
+def _sourced(params, field, option, request):
+    """Value for a field that comes from the bank ("qualified") or from the tester's own words ("typed").
+    Returns (path, value, note) or raises ValueError with the reason. Nothing is ever invented."""
+    path, before = SOURCED[field]
+    if option == "typed":
+        m = re.search(r"%s\s*[:=]?\s*(%s)" % (before, UUID), request or "", re.I)
+        if not m:
+            raise ValueError(f"No {field} found in your request. Write it as: {field} <id>.")
+        return path, m.group(1), "Typed by you. Not verified: it is not checked against the bank."
+    bank = json.loads(BANK.read_text())
+    limit = freshness.max_age(bank)
+    want = {"productTypeId": params.get("selectedProductTypeId"), "marketSegmentId": params.get("marketSegmentId"),
+            "channelId": params.get("channelId"), "customerCategoryId": params.get("customerCategoryId")}
+    for e in bank["initialize"].get(field, []):
+        if e["status"] == "ok" and not freshness.is_due(e, limit) and all(e["context"].get(k) == v for k, v in want.items()):
+            return path, e["value"], f"Qualified for this combination (tested {e['lastTested']}, {e['environment']})."
+    raise ValueError("No fresh tested plan ID for this exact combination of product type, segment, channel and customer category. "
+                     "Run plan_ids.py, or type the ID yourself.")
+
+
 def apply_swaps(params, swaps, request=None):
     """swaps: {"channel": "dl"}. Returns (new_params, applied, refused). The input is never changed.
     If request (the tester's words) is given, a swap is only applied when the tester used a word for that
@@ -65,7 +91,8 @@ def apply_swaps(params, swaps, request=None):
     rules = load_rules()
     new, applied, refused = copy.deepcopy(params), [], []
     family = params.get("productFamilyName")
-    ordered = sorted((swaps or {}).items(), key=lambda kv: kv[0] != "province")  # province first: channel can override it
+    # province first (channel can override it); sourced fields last (the plan ID depends on everything else)
+    ordered = sorted((swaps or {}).items(), key=lambda kv: (kv[0] in SOURCED, kv[0] != "province"))
     for field, option in ordered:
         if field in rules["blocked"]:
             refused.append({"field": field, "option": option, "reason": rules["blocked"][field]})
@@ -88,10 +115,19 @@ def apply_swaps(params, swaps, request=None):
             refused.append({"field": field, "option": option,
                             "reason": f"You did not ask for '{option}' ({', '.join(words)}), so it was not applied."})
             continue
-        for key, val in values.items():
-            if key not in META_KEYS:
-                _set(new, key, val)
-        applied.append({"field": field, "option": option, "label": spec["label"], "tested": values.get("tested")})
+        tested = values.get("tested")
+        if field in SOURCED:
+            try:
+                path, val, tested = _sourced(new, field, str(option).lower(), request)
+            except ValueError as e:
+                refused.append({"field": field, "option": option, "reason": str(e)})
+                continue
+            _set(new, path, val)
+        else:
+            for key, val in values.items():
+                if key not in META_KEYS:
+                    _set(new, key, val)
+        applied.append({"field": field, "option": option, "label": spec["label"], "tested": tested})
     for rule in rules.get("incompatible", []):
         if all(_current(new, rules, f) == o for f, o in rule["if"].items()):
             refused.append({"field": "+".join(rule["if"]), "option": "+".join(rule["if"].values()), "reason": rule["reason"]})

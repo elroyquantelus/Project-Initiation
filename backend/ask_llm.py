@@ -51,6 +51,11 @@ Rules:
 - If the request wants something the kit and the menu cannot give (another province, customer type, transaction
   type, subscriber count, a specific ID...), still pick the closest kit but list each unmet wish in "unmet" in plain
   words, so the tester is told. Never hide a difference between the request and the kit.
+- Some testers ask only for a value, not a scenario ("a plan ID that qualifies", "a fresh quote ID"). Then pick the
+  kit the tester names, or if none is named, the FIRST kit in the list, and say in "reason" that you used the
+  default kit. Plan ID: swap ratePlanProductOfferingId to "qualified" when the tester wants one that qualifies or
+  works, or to "typed" only when the tester wrote an ID in the request. Quote ID: swap quoteId to "typed" only
+  when the tester wrote a quote ID in the request; otherwise add "a quote ID" to "unmet" (the bank cannot create quotes).
 - Reply with JSON only, no other text:
   {"kit_id": "<id or null>", "swaps": {"<field>": "<option>"}, "unmet": ["<what was asked but not delivered>"],
    "reason": "<one short sentence>"}"""

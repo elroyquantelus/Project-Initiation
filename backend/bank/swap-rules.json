@@ -234,10 +234,47 @@
             "smarthome",
             "smart home"
           ],
-          "tested": "SmartHome: mounted OK, 2 plans in Ontario, but BFF warns it cannot get the default term (itn01, 2026-12-01)",
+          "tested": "SmartHome returned 2 plans in Ontario on 2026-12-03 and 0 on 2026-12-16 (itn01). The company is cutting plans, so expect no plans.",
           "families": [
             "Over the Top"
           ]
+        }
+      }
+    },
+    "ratePlanProductOfferingId": {
+      "label": "Plan ID (subscribers[0].ratePlanProductOfferingId)",
+      "note": "'qualified' takes a plan ID from the bank that qualified for this kit's exact combination (product type, segment, channel, customer category). 'typed' uses an ID you wrote in the request and is not verified.",
+      "options": {
+        "qualified": {
+          "words": [
+            "plan id",
+            "offering id",
+            "offering",
+            "qualified",
+            "qualifies",
+            "qualify"
+          ],
+          "tested": "Taken from the bank list of plan IDs the BFF returned."
+        },
+        "typed": {
+          "words": [
+            "plan id",
+            "offering id",
+            "offering"
+          ],
+          "tested": "Typed by you."
+        }
+      }
+    },
+    "quoteId": {
+      "label": "Quote ID (quoteId)",
+      "note": "Only a quote ID you wrote in the request. The bank cannot create quotes, and quote IDs expire.",
+      "options": {
+        "typed": {
+          "words": [
+            "quote"
+          ],
+          "tested": "Typed by you."
         }
       }
     }

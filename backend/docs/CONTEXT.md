@@ -77,6 +77,15 @@ Incompatible: province `bc` with productType `internet` (0 plans in replay).
 - View/copy init params, button at bottom right of the card.
 - Consistency fixes: province code, channel type, category on account details, PQ/QC mix-up, QC kit contentful province, top-level product type. Kits now show 0 warnings.
 
+## Staleness (added 2026-12-03)
+
+- Each bank ID entry (customerCategoryId, marketSegmentId, channelId, selectedProductTypeId) has `environment`, `status` (ok / no-plans / stale / error), `lastTested`, `result`, `testedWith`. Limit: `_meta.maxAgeDays` = 7.
+- `backend/recheck.py` replays due IDs against the BFF and mounts due kits, then stamps the bank. A kit that fails is marked stale and `verified=false`. It never edits `swap-rules.json`.
+- `validate_params` warns on any ID older than the limit or stale.
+- First run (2026-12-03): 39 IDs and 2 kits tested, 0 stale. Employee, Business, segment "All", and 6 channels (ALL, F2F, DL Outlet QC, DL Outlet NF, IDR Outlet ON) returned 0 plans on this base request, recorded as no-plans.
+- Product types (added 2026-12-03): six in `initialize.selectedProductTypeId` (Streaming, Internet, SmartHome, Security, Mobility Smart Phone, Mobility Tablet), each with a `family`. Streaming/Internet/SmartHome and both Mobility types return plans (20/3/2/6/1). Security fails: the BFF rejects family `Security` (HTTP 400) and any other family gives HTTP 500 (TMF 620 Category API). Recorded as `error`.
+- Not covered yet: ratePlanId, the swap rule values themselves (product type IDs are duplicated in `swap-rules.json`, copied by hand), and a schedule (run it by hand).
+
 ## Open items and unverified
 
 - Alert box never shown with a real alert. Clipboard copy not confirmed in the browser pane.

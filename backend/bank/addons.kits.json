@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "repo": "addons",
+    "note": "Separate from init-params.bank.json on purpose: the rate plan AI picker reads that file and must not offer addons kits. Move into the shared bank when the repo tag work is done.",
+    "shell": "http://localhost:3021 (proxy-local; Bootstrap MFE, Continue to UI, set selectedOptionalAddOns to [], Initialize, Mount)",
+    "bff": "http://localhost:3921"
+  },
+  "kits": [
+    {
+      "id": "addons-wireline-on-koodo-act",
+      "repo": "addons",
+      "label": "Koodo Wireline add-ons, Ontario, activation",
+      "status": "verified",
+      "environment": "itn01",
+      "lastTested": "2026-12-16",
+      "result": "getAvailableAddOns HTTP 200 with 14 add-ons; Initialize successInd true; Mount shows Calling Features and Travel Add-Ons",
+      "source": "Params from the QA dev (Sai), described by her as older. quoteId was not part of the replayed call, so it is not proven valid.",
+      "tags": {"province": "ON", "productFamilyName": "Wireline", "brand": "Koodo", "transactionType": "ACT"},
+      "knownIssues": [
+        "Plan 8fbd4a12-a128-490d-a62b-e36ddbc1140c is not in the rate plan bank; its segment bb08e53d is the Mobility segment.",
+        "selectedOptionalAddOns has no shell sample and must be set to [] by hand.",
+        "productFamilyName must be Mobility, Wireline or Over the Top. 'Over the Top (OTT)' (shown in the shell) gets HTTP 400."
+      ],
+      "initParams": {
+        "accountLevelDetails": {"billingAccountNumber": "", "accountType": "I", "accountSubType": "R", "billingProvinceCode": "", "billingCity": "", "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb", "internationalDialingAllowed": true, "internationalRoamingAllowed": true},
+        "allowSubscriberSelection": false,
+        "channelId": "CPMS_ORGTYENAME_Dir",
+        "customerId": "",
+        "enableSingleClickNavigation": false,
+        "hideAddOnCategories": false,
+        "hideKoodoChoiceAddonsInd": true,
+        "hideRatePlanBanner": true,
+        "mfeBrand": "Koodo",
+        "mfeContentfulConfig": {"provinceCd": "on"},
+        "mfeLang": "en",
+        "mfeSnapshotID": "",
+        "mfeTheme": "koodo",
+        "mfeUnleashOverrideConfig": {"enableFeatures": ["usePostMethodInGetCalls"]},
+        "operationMode": "addOnSelection",
+        "productFamilyName": "Wireline",
+        "quoteId": "149972c5-d0c7-4ef2-963b-8bfe46711b5b",
+        "salesChannel": {"role": "User", "channelContributionCd": "", "channelOrganizationTypeCd": "DL", "channelOrganizationInternalId": "10351326", "channelOrganizationNumber": "02995", "outletAssociatedProvinces": ["ON"], "loginId": "bob168dp", "salesRepId": "2GGT", "salesRepInternalId": "11980905", "salesRepAssociatedOutlet": [{"outletInternalId": "11980934", "channelOutletId": "1100039312"}], "salesRepPortalLanguage": "EN", "assistedChannelInd": true, "isDSEnabled": true},
+        "selectedOptionalAddOns": [],
+        "showSingleSubscriber": false,
+        "standaloneKoodoChoiceAddonsFlowInd": false,
+        "subscribers": [
+          {
+            "subscriberBusinessGroupId": "f9e91655-2d38-4a27-a046-f3acfd8350d7",
+            "selectedProductTypeIds": ["f0a9939c-bce2-4f30-84cf-969b672064f4", "ee73546a-154c-44b3-bdf7-499cce02120a"],
+            "subscriberAlias": "User 2",
+            "marketingBundleId": "48fd20e5-9e3a-4e51-98ae-c30e17fbcdea",
+            "ratePlanProductOfferingId": "8fbd4a12-a128-490d-a62b-e36ddbc1140c",
+            "selectedProvinceCode": "ON",
+            "selectedCity": "TORONTO",
+            "selectedMarketSegmentId": "bb08e53d-0f4c-4486-bd0d-5c039a1809ac",
+            "virtualSubscriberInd": false,
+            "couponCodeDetails": [{"tag": ["tag1"], "entity": ["Promotion", "Promotion1"], "couponCode": "Today", "validationCode": "", "purpose_of_use": ["ADD_ON1", "ADD_ON2"]}]
+          }
+        ],
+        "tmfVersionName": "active",
+        "transactionType": "ACT"
+      }
+    }
+  ]
+}

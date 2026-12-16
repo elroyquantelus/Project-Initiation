@@ -36,8 +36,10 @@ def replay(cap, body):
     alerts = [f"{a.get('code')}: {a.get('message')}" for a in (d.get("bffAlerts") or [])]
     if status >= 400:
         alerts.append(str(d.get("message") or d.get("reason") or text[:160]))
+    offerings = [{"id": p.get("ratePlanProductOfferingId"), "name": p.get("ratePlanName")}
+                 for p in data if isinstance(p, dict)] if isinstance(data, list) else []
     return {"http": status, "plans": len(data) if isinstance(data, list) else None, "alerts": alerts,
-            "secs": round(time.time() - t0, 1)}
+            "secs": round(time.time() - t0, 1), "offerings": offerings}
 
 
 def set_province(body, prov):

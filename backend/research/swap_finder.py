@@ -24,13 +24,19 @@ CATEGORIES = {
 TRANSACTIONS = ["ACT", "RENEW", "AAL", "CHANGE"]
 
 
-def main():
-    cap = json.load(open(CAPTURE))
+def base_body(cap):
+    """The captured Mobility request turned into Ontario Streaming. Every finder starts from this."""
     base = copy.deepcopy(cap["body"])
     base["productFamilyName"] = "Over the Top"
     base["productTypeId"] = OTT
     base["subscribers"][0]["selectedProductTypeId"] = OTT
     base["marketSegmentId"] = ON_SEG
+    return base
+
+
+def main():
+    cap = json.load(open(CAPTURE))
+    base = base_body(cap)
     ctl = cc.replay(cap, base)
     print("control (Ontario Streaming, unchanged):", ctl["plans"], "plans", flush=True)
     if not ctl["plans"]:
