@@ -1,11 +1,12 @@
 import { useState } from 'react';
+import { Box, Button, Stack, Typography } from '@mui/material';
 
 // The button that opens the init params. Sits at the bottom right of the card.
 export function ParamsToggle({ open, onClick }) {
   return (
-    <button type="button" className="btn btn-params" onClick={onClick} aria-expanded={open}>
+    <Button variant="outlined" color="inherit" onClick={onClick} aria-expanded={open}>
       {open ? 'Hide init params' : '{ } View / copy init params'}
-    </button>
+    </Button>
   );
 }
 
@@ -29,13 +30,13 @@ export function ParamsView({ boxes }) {
   }
 
   return (
-    <div className="params">
-      <div className="params-actions">
-        <button type="button" className="btn" onClick={() => copy('Copied init params', pretty)}>Copy init params</button>
-        <button type="button" className="btn" onClick={() => copy('Copied all four boxes', allFour)}>Copy all four boxes</button>
-        {copied && <span className="hint" role="status">{copied}</span>}
-      </div>
-      <pre>{pretty}</pre>
-    </div>
+    <Box sx={{ mt: 2 }}>
+      <Stack direction="row" alignItems="center" gap={1} flexWrap="wrap" sx={{ mb: 1 }}>
+        <Button size="small" variant="outlined" onClick={() => copy('Copied init params', pretty)}>Copy init params</Button>
+        <Button size="small" variant="outlined" onClick={() => copy('Copied all four boxes', allFour)}>Copy all four boxes</Button>
+        {copied && <Typography variant="body2" color="text.secondary" role="status">{copied}</Typography>}
+      </Stack>
+      <Box component="pre" sx={{ m: 0, p: 1.5, maxHeight: 260, overflow: 'auto', borderRadius: 2, bgcolor: 'action.hover', fontSize: 12 }}>{pretty}</Box>
+    </Box>
   );
 }

@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { Box, Container, FormControl, InputLabel, MenuItem, Select, Stack, Tab, Tabs, Typography } from '@mui/material';
 import ChatWindow from './components/ChatWindow.jsx';
+import Dashboard from './components/Dashboard.jsx';
 import { askAssistant, getRepos } from './api.js';
 
 let nextId = 1;
 const newId = () => nextId++;
 
 export default function App() {
+  const [tab, setTab] = useState('chat');
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
   const [repo, setRepo] = useState('rate-plan');
@@ -34,17 +37,28 @@ export default function App() {
   }
 
   return (
-    <div className="app">
-      <header className="app-header">
-        <h1>Test Data Assistant</h1>
-        <p>Describe the test you need. I pick a verified kit, check it, and can mount it in the test shell.</p>
-        <label className="repo-pick">MFE:{' '}
-          <select value={repo} onChange={(e) => setRepo(e.target.value)} disabled={busy}>
-            {repos.map((r) => <option key={r.name} value={r.name}>{r.title}</option>)}
-          </select>
-        </label>
-      </header>
-      <ChatWindow messages={messages} busy={busy} onSend={send} repo={repo} />
-    </div>
+    <Container maxWidth="md" sx={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Box component="header" sx={{ pt: 3, pb: 1 }}>
+        <Typography variant="h5" component="h1" color="primary" fontWeight={700}>Test Data Assistant</Typography>
+        <Typography variant="body2" color="text.secondary">
+          Describe the test you need. I pick a verified kit, check it, and can mount it in the test shell.
+        </Typography>
+        <Stack direction="row" justifyContent="space-between" alignItems="center" flexWrap="wrap" gap={1} sx={{ mt: 1 }}>
+          <Tabs value={tab} onChange={(_, v) => setTab(v)} aria-label="Screens">
+            <Tab value="chat" label="Chat" />
+            <Tab value="dashboard" label="Dashboard" />
+          </Tabs>
+          {tab === 'chat' && (
+            <FormControl size="small" sx={{ minWidth: 220 }}>
+              <InputLabel id="mfe-label">MFE</InputLabel>
+              <Select labelId="mfe-label" label="MFE" value={repo} onChange={(e) => setRepo(e.target.value)} disabled={busy}>
+                {repos.map((r) => <MenuItem key={r.name} value={r.name}>{r.title}</MenuItem>)}
+              </Select>
+            </FormControl>
+          )}
+        </Stack>
+      </Box>
+      {tab === 'chat' ? <ChatWindow messages={messages} busy={busy} onSend={send} repo={repo} /> : <Dashboard />}
+    </Container>
   );
 }

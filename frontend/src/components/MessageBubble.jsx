@@ -1,3 +1,4 @@
+import { Alert, Box, LinearProgress, Paper, Typography } from '@mui/material';
 import KitCard from './KitCard.jsx';
 import NoMatchCard from './NoMatchCard.jsx';
 
@@ -7,20 +8,25 @@ export default function MessageBubble({ message }) {
 
   if (role === 'user') {
     return (
-      <div className="row row-user">
-        <div className="bubble bubble-user">{message.text}</div>
-      </div>
+      <Box sx={{ display: 'flex', justifyContent: 'flex-end' }}>
+        <Paper elevation={0} sx={{ bgcolor: 'primary.main', color: 'primary.contrastText', px: 2, py: 1, maxWidth: '85%' }}>
+          {message.text}
+        </Paper>
+      </Box>
     );
   }
 
   return (
-    <div className="row row-assistant">
-      <div className="bubble bubble-assistant">
-        {kind === 'pending' && <span className="typing" aria-label="Thinking">Picking a kit…</span>}
-        {kind === 'picked' && <KitCard result={message} />}
-        {kind === 'no_match' && <NoMatchCard result={message} />}
-        {kind === 'error' && <p className="error-text" role="alert">{message.message}</p>}
-      </div>
-    </div>
+    <Paper variant="outlined" sx={{ p: 2 }}>
+      {kind === 'pending' && (
+        <Box aria-label="Thinking">
+          <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>Picking a kit…</Typography>
+          <LinearProgress />
+        </Box>
+      )}
+      {kind === 'picked' && <KitCard result={message} />}
+      {kind === 'no_match' && <NoMatchCard result={message} />}
+      {kind === 'error' && <Alert severity="error">{message.message}</Alert>}
+    </Paper>
   );
 }

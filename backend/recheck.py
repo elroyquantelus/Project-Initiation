@@ -135,10 +135,7 @@ def recheck_kits(args, repo, bank_path, limit, today):
             continue
         status = "ok" if out["status"] == "ok" else "stale"
         if status == "stale":
-            fresh = json.loads(bank_path.read_text())
-            kit = next(x for x in fresh["scenarios"] if x["id"] == k["id"])
-            kit.update(verified=False, status="stale", lastTested=today.isoformat(), lastResult=out["result"])
-            bank_path.write_text(json.dumps(fresh, indent=2, ensure_ascii=False))
+            server.mark_failed(repo, k["id"], out["result"], today)
         rows.append({"kit": k["id"], "status": status, "result": out["result"]})
         print(f"  {status:5} {k['id']}: {out['result']}", flush=True)
     return rows

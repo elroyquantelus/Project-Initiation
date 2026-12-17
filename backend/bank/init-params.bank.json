@@ -6716,10 +6716,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-17",
       "environment": "itn01",
       "result": "MOUNTED OK (6 rate plan(s) loaded)",
-      "lastTested": "2026-12-03",
+      "lastTested": "2026-12-17",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7104,10 +7104,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-02",
+      "verifiedOn": "2026-12-17",
       "environment": "itn01",
       "result": "MOUNTED OK (20 rate plan(s) loaded)",
-      "lastTested": "2026-11-12",
+      "lastTested": "2026-12-17",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7201,7 +7201,8 @@
         "blockPendingOrdersInd": false,
         "commitOnSwitchPlanButtonClickInd": false
       },
-      "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell."
+      "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell.",
+      "status": "ok"
     },
     {
       "id": "ott-streaming-qc-regular-act",
@@ -7213,10 +7214,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-03",
+      "verifiedOn": "2026-12-17",
       "environment": "itn01",
       "result": "MOUNTED OK (8 rate plan(s) loaded)",
-      "lastTested": "2026-12-03",
+      "lastTested": "2026-12-17",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
