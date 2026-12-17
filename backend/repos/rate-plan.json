@@ -1,0 +1,9 @@
+{
+  "name": "rate-plan",
+  "title": "Rate Plan Selection",
+  "bank": "init-params.bank.json",
+  "rules": "swap-rules.json",
+  "shell": "http://localhost:3003",
+  "bff": "http://localhost:3903",
+  "mount": "single-click"
+}

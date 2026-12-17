@@ -1,0 +1,12 @@
+{
+  "name": "addons",
+  "title": "Add-ons Selection",
+  "bank": "addons.bank.json",
+  "rules": "swap-rules.addons.json",
+  "shell": "http://localhost:3021",
+  "bff": "http://localhost:3921",
+  "mount": "wizard",
+  "call": "getAvailableAddOns",
+  "validFamilies": ["Mobility", "Wireline", "Over the Top"],
+  "maxAgeDays": 7
+}

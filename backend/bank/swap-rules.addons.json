@@ -1,0 +1,215 @@
+{
+  "_meta": {
+    "repo": "addons",
+    "note": "Free swaps (province, transaction type, customer ID) gave the same add-ons on both tested kits. Channel and category only work for some plans, so they are limited by product family. Brand, segment and plan ID are linked and blocked."
+  },
+  "swappable": {
+    "province": {
+      "label": "Province (province code and Contentful province)",
+      "options": {
+        "on": {
+          "words": [
+            "on",
+            "ontario"
+          ],
+          "subscribers.0.selectedProvinceCode": "ON",
+          "accountLevelDetails.billingProvinceCode": "ON",
+          "mfeContentfulConfig.provinceCd": "on",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "bc": {
+          "words": [
+            "bc",
+            "british columbia"
+          ],
+          "subscribers.0.selectedProvinceCode": "BC",
+          "accountLevelDetails.billingProvinceCode": "BC",
+          "mfeContentfulConfig.provinceCd": "bc",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "qc": {
+          "words": [
+            "qc",
+            "quebec"
+          ],
+          "subscribers.0.selectedProvinceCode": "QC",
+          "accountLevelDetails.billingProvinceCode": "QC",
+          "mfeContentfulConfig.provinceCd": "qc",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "ab": {
+          "words": [
+            "ab",
+            "alberta"
+          ],
+          "subscribers.0.selectedProvinceCode": "AB",
+          "accountLevelDetails.billingProvinceCode": "AB",
+          "mfeContentfulConfig.provinceCd": "ab",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        }
+      }
+    },
+    "transactionType": {
+      "label": "Transaction type",
+      "options": {
+        "act": {
+          "words": [
+            "activation",
+            "act"
+          ],
+          "transactionType": "ACT",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "renew": {
+          "words": [
+            "renew",
+            "renewal"
+          ],
+          "transactionType": "RENEW",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "aal": {
+          "words": [
+            "add a line",
+            "aal"
+          ],
+          "transactionType": "AAL",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "change": {
+          "words": [
+            "change a plan",
+            "change"
+          ],
+          "transactionType": "CHANGE",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        }
+      }
+    },
+    "customerId": {
+      "label": "Customer ID (shell sample customers)",
+      "options": {
+        "70970686": {
+          "words": [
+            "70970686"
+          ],
+          "customerId": "70970686",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "45357": {
+          "words": [
+            "45357"
+          ],
+          "customerId": "45357",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "70968685": {
+          "words": [
+            "70968685"
+          ],
+          "customerId": "70968685",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "313471967": {
+          "words": [
+            "313471967"
+          ],
+          "customerId": "313471967",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        },
+        "501009394": {
+          "words": [
+            "501009394"
+          ],
+          "customerId": "501009394",
+          "tested": "Add-ons replay, itn01, 2026-12-16 (getAvailableAddOns returned HTTP 200, not 424)"
+        }
+      }
+    },
+    "channel": {
+      "label": "Channel",
+      "options": {
+        "dir": {
+          "words": [
+            "dir",
+            "direct"
+          ],
+          "channelId": "CPMS_ORGTYENAME_Dir",
+          "tested": "Add-ons replay, itn01, 2026-12-16: works for Mobility and Wireline kits"
+        },
+        "dl": {
+          "words": [
+            "dl"
+          ],
+          "families": [
+            "Mobility"
+          ],
+          "channelId": "CPMS_ORGTYENAME_DL",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Mobility kit only (HTTP 200). The Wireline kit fails on this channel."
+        },
+        "iota": {
+          "words": [
+            "iota"
+          ],
+          "families": [
+            "Mobility"
+          ],
+          "channelId": "CPMS_ORGTYENAME_IOTA",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Mobility kit only (HTTP 200). The Wireline kit fails on this channel."
+        },
+        "ki": {
+          "words": [
+            "ki"
+          ],
+          "families": [
+            "Mobility"
+          ],
+          "channelId": "CPMS_ORGTYENAME_KI",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Mobility kit only (HTTP 200). The Wireline kit fails on this channel."
+        },
+        "rt": {
+          "words": [
+            "rt"
+          ],
+          "families": [
+            "Mobility"
+          ],
+          "channelId": "CPMS_ORGTYENAME_RT",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Mobility kit only (HTTP 200). The Wireline kit fails on this channel."
+        },
+        "idr": {
+          "words": [
+            "idr"
+          ],
+          "families": [
+            "Mobility"
+          ],
+          "channelId": "CPMS_ORGTYENAME_IDR",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Mobility kit only (HTTP 200). The Wireline kit fails on this channel."
+        }
+      }
+    },
+    "customerCategory": {
+      "label": "Customer category",
+      "options": {
+        "consumer": {
+          "words": [
+            "consumer"
+          ],
+          "families": [
+            "Wireline"
+          ],
+          "accountLevelDetails.customerCategoryId": "4cb42447-b89e-4cc0-bb47-2b00fac2767e",
+          "tested": "Add-ons replay, itn01, 2026-12-16: Wireline kit gave HTTP 200. The Mobility kit fails with this category."
+        }
+      }
+    }
+  },
+  "blocked": {
+    "brand": "Brand, segment and plan ID are linked: a plan only exists for its own brand and segment (424 otherwise). Ask for a kit of the other brand instead.",
+    "marketSegment": "Every segment swap failed (424) because the plan is tied to its segment. Ask for a kit of that segment instead.",
+    "ratePlanProductOfferingId": "The plan ID is tied to brand, channel and segment. Ask for a kit with that plan instead.",
+    "productFamilyName": "Changing the family label alone does not change the plan. Ask for a kit of that family instead."
+  },
+  "incompatible": []
+}

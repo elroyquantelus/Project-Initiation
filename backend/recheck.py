@@ -16,8 +16,12 @@ Status of an ID after a replay
 A kit that fails its mount is marked stale and verified=false, so the picker stops offering it.
 Nothing is ever deleted and swap-rules.json is never edited by this script.
 
-Needs the test shell (3003) and the BFF (3903). Run from backend/:
+Runs for every repo in repos/ (rate-plan, addons ...). Each needs its own shell and BFF running (ports come from
+repos/<name>.json: rate-plan 3003/3903, addons 3021/3921). A repo whose servers are off is skipped and left unstamped,
+so a stopped server can never mark a good kit stale. Only rate-plan has IDs to replay; the others re-test kits only.
+Run from backend/:
   venv/bin/python recheck.py                # everything older than the limit (_meta.maxAgeDays, default 7)
+  venv/bin/python recheck.py --repo addons  # one repo only
   venv/bin/python recheck.py --dry-run      # list what is due, test nothing
   venv/bin/python recheck.py --all          # ignore the age, test everything
   venv/bin/python recheck.py --max-age 1    # use a different limit for this run
@@ -26,6 +30,7 @@ Needs the test shell (3003) and the BFF (3903). Run from backend/:
 import argparse, datetime, json, re, socket, sys
 
 import freshness
+import paths
 import validate_params
 from paths import BANK_DIR, RUNS_DIR
 from research import chain_check as cc, swap_finder as sf
@@ -113,8 +118,9 @@ def recheck_ids(args, bank, limit, today):
     return rows
 
 
-def recheck_kits(args, bank, limit, today):
+def recheck_kits(args, repo, bank_path, limit, today):
     import server
+    bank = json.loads(bank_path.read_text())
     todo = [k for k in bank["scenarios"] if (k.get("verified") or k.get("status") == "stale")
             and (args.all or freshness.is_due(k, limit))]
     print(f"Kits due: {len(todo)}")
@@ -123,16 +129,23 @@ def recheck_kits(args, bank, limit, today):
         if args.dry_run:
             print(f"  due  {k['id']}")
             continue
-        out = server.handle_retest(k["id"])  # on a pass this stamps the kit and writes the bank itself
+        out = server.handle_retest(k["id"], repo)  # on a pass this stamps the kit and writes the bank itself
+        if out["status"] == "unreachable":  # servers went off mid-run: say nothing about the kit
+            print(f"  skip  {k['id']}: {out['result']}")
+            continue
         status = "ok" if out["status"] == "ok" else "stale"
         if status == "stale":
-            fresh = json.loads(validate_params.BANK.read_text())
+            fresh = json.loads(bank_path.read_text())
             kit = next(x for x in fresh["scenarios"] if x["id"] == k["id"])
             kit.update(verified=False, status="stale", lastTested=today.isoformat(), lastResult=out["result"])
-            save(fresh)
+            bank_path.write_text(json.dumps(fresh, indent=2, ensure_ascii=False))
         rows.append({"kit": k["id"], "status": status, "result": out["result"]})
         print(f"  {status:5} {k['id']}: {out['result']}", flush=True)
     return rows
+
+
+def port(url):
+    return int(url.rsplit(":", 1)[1])
 
 
 def main():
@@ -140,28 +153,41 @@ def main():
     ap.add_argument("--all", action="store_true", help="test everything, whatever its age")
     ap.add_argument("--max-age", type=int, help="age limit in days for this run")
     ap.add_argument("--dry-run", action="store_true", help="list what is due and test nothing")
-    ap.add_argument("--ids-only", action="store_true", help="skip the kit mounts")
+    ap.add_argument("--ids-only", action="store_true", help="skip the kit mounts (rate-plan only has IDs)")
+    ap.add_argument("--repo", default="all", help="one repo (rate-plan, addons ...) or all (default)")
     args = ap.parse_args()
 
-    if not args.dry_run and not (up(3003) and up(3903)):
-        sys.exit("The test shell (3003) and the BFF (3903) must both be running. Start them first.")
-    bank = json.loads(validate_params.BANK.read_text())
-    limit = args.max_age if args.max_age is not None else freshness.max_age(bank)
     today = datetime.date.today()
-
-    report = {"date": today.isoformat(), "limitDays": limit, "ids": recheck_ids(args, bank, limit, today)}
-    if not args.dry_run:
-        import plan_ids  # imported here: it imports this file
-        fresh = json.loads(validate_params.BANK.read_text())
-        if args.all or plan_ids.due(fresh, limit):
-            print("Plan IDs:")
-            report["planIds"] = plan_ids.harvest(fresh, json.load(open(sf.CAPTURE)), today)
-    if not args.ids_only:
-        report["kits"] = recheck_kits(args, json.loads(validate_params.BANK.read_text()), limit, today)
+    repos = paths.repo_names() if args.repo == "all" else [args.repo]
+    report, bad, skipped = {"date": today.isoformat(), "repos": {}}, [], []
+    for repo in repos:
+        cfg = paths.load_repo(repo)
+        bank_path = cfg["bank_path"]
+        limit = args.max_age if args.max_age is not None else freshness.max_age(json.loads(bank_path.read_text()))
+        print(f"\n=== {repo} (limit {limit} days)")
+        # A shell or BFF that is down says nothing about the kits, so never stamp a repo whose servers are off.
+        if not args.dry_run and not (up(port(cfg["shell"])) and up(port(cfg["bff"]))):
+            print(f"SKIPPED: the {repo} shell ({cfg['shell']}) and BFF ({cfg['bff']}) must both be running. Nothing was changed.")
+            skipped.append(repo)
+            report["repos"][repo] = {"skipped": True}
+            continue
+        rep = report["repos"][repo] = {"limitDays": limit}
+        if repo == "rate-plan":  # IDs and plan IDs only exist in the rate plan bank
+            bank = json.loads(bank_path.read_text())
+            rep["ids"] = recheck_ids(args, bank, limit, today)
+            if not args.dry_run:
+                import plan_ids  # imported here: it imports this file
+                fresh = json.loads(bank_path.read_text())
+                if args.all or plan_ids.due(fresh, limit):
+                    print("Plan IDs:")
+                    rep["planIds"] = plan_ids.harvest(fresh, json.load(open(sf.CAPTURE)), today)
+        if not args.ids_only:
+            rep["kits"] = recheck_kits(args, repo, bank_path, limit, today)
+        bad += [(repo, r) for r in rep.get("ids", []) + rep.get("kits", []) if r["status"] == "stale"]
     if not args.dry_run:
         (RUNS_DIR / "recheck-report.json").write_text(json.dumps(report, indent=2))
-    bad = [r for r in report["ids"] if r["status"] == "stale"] + [r for r in report.get("kits", []) if r["status"] == "stale"]
-    print(f"\n{len(bad)} stale item(s)." + (" Look at these first." if bad else ""))
+    print(f"\n{len(bad)} stale item(s)." + (" Look at these first." if bad else "")
+          + (f" Skipped (servers off): {', '.join(skipped)}." if skipped else ""))
     sys.exit(1 if bad else 0)
 
 

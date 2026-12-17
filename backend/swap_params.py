@@ -11,7 +11,7 @@ import copy, json, re
 from pathlib import Path
 
 import freshness
-from paths import BANK_DIR
+from paths import BANK_DIR, load_repo
 
 RULES = BANK_DIR / "swap-rules.json"
 META_KEYS = ("tested", "words", "families")
@@ -22,14 +22,14 @@ SOURCED = {"ratePlanProductOfferingId": ("subscribers.0.ratePlanProductOfferingI
            "quoteId": ("quoteId", r"quote\s*(?:id)?")}
 
 
-def load_rules():
-    return json.loads(RULES.read_text())
+def load_rules(repo="rate-plan"):
+    return json.loads(load_repo(repo)["rules_path"].read_text())
 
 
-def menu(family=None):
+def menu(family=None, repo="rate-plan"):
     """What the LLM may be offered for a kit of this product family: field -> option names. No values."""
     out = {}
-    for field, spec in load_rules()["swappable"].items():
+    for field, spec in load_rules(repo)["swappable"].items():
         names = [o for o, v in spec["options"].items() if not family or not v.get("families") or family in v["families"]]
         if names:
             out[field] = names
@@ -84,11 +84,11 @@ def _sourced(params, field, option, request):
                      "Run plan_ids.py, or type the ID yourself.")
 
 
-def apply_swaps(params, swaps, request=None):
+def apply_swaps(params, swaps, request=None, repo="rate-plan"):
     """swaps: {"channel": "dl"}. Returns (new_params, applied, refused). The input is never changed.
     If request (the tester's words) is given, a swap is only applied when the tester used a word for that
     option, so the LLM can never swap in something the tester did not ask for."""
-    rules = load_rules()
+    rules = load_rules(repo)
     new, applied, refused = copy.deepcopy(params), [], []
     family = params.get("productFamilyName")
     # province first (channel can override it); sourced fields last (the plan ID depends on everything else)

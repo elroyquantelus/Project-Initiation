@@ -27,7 +27,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 import swap_params
-from paths import BANK_DIR, ENV_FILE, ROOT, RUNS_DIR
+from paths import BANK_DIR, ENV_FILE, ROOT, RUNS_DIR, load_repo
 
 BANK = BANK_DIR / "init-params.bank.json"
 INIT_FILE = RUNS_DIR / "init_params.json"
@@ -77,13 +77,14 @@ def kit_summary(kit):
             "verifiedOn": kit.get("verifiedOn"), "environment": kit.get("environment"), "result": kit.get("result")}
 
 
-def pick_kit(request):
+def pick_kit(request, repo="rate-plan"):
     """Ask the LLM to pick a verified kit. Always returns a dict with a 'status':
        'picked'   -> also 'kit' (summary), 'reason', and 'params' (the kit's init params)
        'no_match' -> also 'reason', 'available' (verified kit summaries), 'unverifiedCount'
        'error'    -> also 'message'
     """
-    bank = json.loads(BANK.read_text())
+    cfg = load_repo(repo)
+    bank = json.loads(cfg["bank_path"].read_text())
     kits = bank.get("scenarios", [])
     verified = {k["id"]: k for k in kits if k.get("verified") and k.get("id")}
     skipped = len(kits) - len(verified)
@@ -98,14 +99,14 @@ def pick_kit(request):
     # The LLM sees ids, names and tags only. No params, no IDs, no customer data.
     # Each kit also carries the swaps that are allowed for its product family (names only, no values).
     catalog = [{"id": k["id"], "name": k["name"], "tags": k.get("tags", {}),
-                "swaps_allowed": swap_params.menu(k["initParams"].get("productFamilyName"))} for k in verified.values()]
+                "swaps_allowed": swap_params.menu(k["initParams"].get("productFamilyName"), repo)} for k in verified.values()]
     client = OpenAI(base_url="https://api.fuelix.ai/v1", api_key=api_key)
     try:
         resp = client.chat.completions.create(
             model=MODEL,
             temperature=0,
             messages=[
-                {"role": "system", "content": SYSTEM},
+                {"role": "system", "content": SYSTEM.replace("rate plan selection", cfg["title"].lower())},
                 {"role": "user", "content": f"Kits:\n{json.dumps(catalog, indent=2)}\n\nRequest: {request}"},
             ],
         )
@@ -129,7 +130,7 @@ def pick_kit(request):
 
     kit = verified[kit_id]
     swaps = reply.get("swaps") if isinstance(reply.get("swaps"), dict) else {}
-    params, applied, refused = swap_params.apply_swaps(kit["initParams"], swaps, request)
+    params, applied, refused = swap_params.apply_swaps(kit["initParams"], swaps, request, repo)
     unmet = [str(u) for u in reply.get("unmet", [])] if isinstance(reply.get("unmet"), list) else []
     return {"status": "picked", "kit": kit_summary(kit), "reason": reason, "params": params,
             "swaps": {a["field"]: a["option"] for a in applied},  # only what was really applied

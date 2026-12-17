@@ -60,11 +60,22 @@ Every ID in the bank (customer category, market segment, channel, product type) 
 
 ```bash
 venv/bin/python recheck.py --dry-run   # what is due
-venv/bin/python recheck.py             # re-test what is due (needs shell 3003 + BFF 3903)
+venv/bin/python recheck.py             # re-test what is due, in every repo (each repo's shell + BFF must be running)
+venv/bin/python recheck.py --repo addons   # one repo only. A repo whose servers are off is skipped, never marked stale
 venv/bin/python recheck.py --all       # re-test everything
 ```
 
 `stale` means it had plans last time and has none now. A failed kit is marked stale and the picker stops offering it. The re-test button on the card brings it back after a pass. Results go to `runs/recheck-report.json`.
+
+Each kit card shows a badge from these stamps: **Fresh** (tested inside the age limit), **Old** (past it), **Failed** (its last re-test failed) or **Untested**. The re-test button on the card updates it at once.
+
+**Save as verified kit.** After a swapped kit mounts OK, the mount panel offers this button. It adds the swapped version to the bank as a new verified kit (id `<base>+<swaps>`). The server only accepts it when that mount's own result says `MOUNTED OK`, and refuses a kit with no swaps.
+
+To run the re-check on a timer, add a cron line (the shells and BFFs must be up at that time), for example every weekday at 08:00:
+
+```
+0 8 * * 1-5  cd /Users/elroy.quan/test_bank_project/backend && venv/bin/python recheck.py >> runs/recheck.log 2>&1
+```
 
 ## Asking for a value
 
@@ -97,3 +108,15 @@ cd ../../frontend && npm install
 ```
 
 Put `FUELIX_API_KEY=...` in `backend/.env`.
+
+## More than one MFE (repos)
+
+Each MFE repo has a settings file in `backend/repos/` (bank file, swap rules, shell URL, how to mount). The chat screen has an **MFE** picker; the API takes `"repo"` on `/api/chat`, `/api/mount` and `/api/retest` (default `rate-plan`).
+
+| Repo | Bank | Swap rules | Mount |
+|---|---|---|---|
+| `rate-plan` | `bank/init-params.bank.json` | `bank/swap-rules.json` | Single Click Mount (`shell-runner/validate-in-shell.js`) |
+| `addons` | `bank/addons.bank.json` | `bank/swap-rules.addons.json` | Mount Wizard (`shell-runner/mount-wizard.js`) |
+
+Add-ons needs its shell (3021) and BFF (3921). `venv/bin/python addons.py` replays every add-ons kit; `venv/bin/python -m tests.test_addons` replays every allowed swap. Restart `server.py` after pulling these changes.
+Promotion is not set up: its sample quote IDs are expired and staging has no working params yet.

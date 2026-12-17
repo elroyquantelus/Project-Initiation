@@ -14,7 +14,9 @@ async function request(path, options) {
 const post = (path, body) =>
   request(path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 
-export const askAssistant = (message) => post('/api/chat', { message });
-export const startMount = (kitId, swaps = {}) => post('/api/mount', { kitId, swaps });
+export const getRepos = () => request('/api/repos');
+export const askAssistant = (message, repo = 'rate-plan') => post('/api/chat', { message, repo });
+export const startMount = (kitId, swaps = {}, repo = 'rate-plan') => post('/api/mount', { kitId, swaps, repo });
 export const getMount = (jobId) => request(`/api/mount/${jobId}`);
-export const retestKit = (kitId) => post('/api/retest', { kitId });
+export const retestKit = (kitId, repo = 'rate-plan') => post('/api/retest', { kitId, repo });
+export const saveKit = (jobId) => post('/api/save', { jobId });

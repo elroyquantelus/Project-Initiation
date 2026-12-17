@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import ChatWindow from './components/ChatWindow.jsx';
-import { askAssistant } from './api.js';
+import { askAssistant, getRepos } from './api.js';
 
 let nextId = 1;
 const newId = () => nextId++;
@@ -8,6 +8,10 @@ const newId = () => nextId++;
 export default function App() {
   const [messages, setMessages] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [repo, setRepo] = useState('rate-plan');
+  const [repos, setRepos] = useState([{ name: 'rate-plan', title: 'Rate Plan Selection' }]);
+
+  useEffect(() => { getRepos().then(setRepos).catch(() => {}); }, []);
 
   async function send(text) {
     const message = text.trim();
@@ -21,7 +25,7 @@ export default function App() {
     setBusy(true);
     let reply;
     try {
-      reply = await askAssistant(message);
+      reply = await askAssistant(message, repo);
     } catch (err) {
       reply = { status: 'error', message: err.message };
     }
@@ -34,8 +38,13 @@ export default function App() {
       <header className="app-header">
         <h1>Test Data Assistant</h1>
         <p>Describe the test you need. I pick a verified kit, check it, and can mount it in the test shell.</p>
+        <label className="repo-pick">MFE:{' '}
+          <select value={repo} onChange={(e) => setRepo(e.target.value)} disabled={busy}>
+            {repos.map((r) => <option key={r.name} value={r.name}>{r.title}</option>)}
+          </select>
+        </label>
       </header>
-      <ChatWindow messages={messages} busy={busy} onSend={send} />
+      <ChatWindow messages={messages} busy={busy} onSend={send} repo={repo} />
     </div>
   );
 }

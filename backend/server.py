@@ -3,11 +3,13 @@
 
   POST /api/chat        {"message": "..."}  -> LLM picks a verified kit, then the file checks run on it
   POST /api/mount       {"kitId": "..."}    -> opens Chrome and mounts that kit in the test shell
+  POST /api/save        {"jobId": "..."}    -> a swapped kit that mounted OK becomes a new verified kit
   GET  /api/mount/<id>                      -> progress lines from that mount
 
 Run it with the project's venv:  venv/bin/python server.py
 """
 import json
+import re
 import subprocess
 import tempfile
 import threading
@@ -15,11 +17,16 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
+import addons
 import ask_llm
+import freshness
+import paths
 import capture
 import swap_params
 import validate_params
-from paths import SHELL_RUNNER
+from paths import SHELL_RUNNER, load_repo
+
+WIZARD_RUNNER = SHELL_RUNNER.with_name("mount-wizard.js")
 
 HOST, PORT = "127.0.0.1", 8000
 CHECK_LOCK = threading.Lock()  # validate_params keeps its findings in a module-level list
@@ -47,34 +54,68 @@ def diff_params(before, after):
     return [{"field": k, "before": b.get(k), "after": a.get(k)} for k in sorted(set(a) | set(b)) if b.get(k) != a.get(k)]
 
 
-def handle_chat(message):
-    result = ask_llm.pick_kit(message)
+def checks(repo, params):
+    return addons.run_checks(params) if repo == "addons" else validate_params.run_checks(params)
+
+
+def boxes_for(repo, params):
+    """What gets pasted in the shell. Add-ons has no Single Click Mount, so only the Initialize form values matter."""
+    if repo == "addons":
+        return {"bootstrap": json.dumps({"mfeProxyUrl": "/proxyApi"}), "initialize": json.dumps(params), "display": '"edit"', "instance": '"default"'}
+    return validate_params.build_boxes(params)
+
+
+def runner_cmd(repo, boxes_file, *flags):
+    cfg = load_repo(repo)
+    if cfg["mount"] == "wizard":
+        return ["node", str(WIZARD_RUNNER), boxes_file, "--shell", cfg["shell"], "--call", cfg["call"], *flags]
+    return ["node", str(SHELL_RUNNER), boxes_file, *flags]
+
+
+def handle_chat(message, repo="rate-plan"):
+    result = ask_llm.pick_kit(message, repo)
     if result["status"] != "picked":
         return result
     with CHECK_LOCK:
-        report = validate_params.run_checks(result["params"])
-    bank = json.loads(validate_params.BANK.read_text())
+        report = checks(repo, result["params"])
+    bank = json.loads(load_repo(repo)["bank_path"].read_text())
     kit = next(k for k in bank["scenarios"] if k["id"] == result["kit"]["id"])
+    result["kit"]["freshness"] = freshness.badge(kit, freshness.max_age(bank))
     result["changes"] = diff_params(kit["initParams"], result["params"])
-    result["boxes"] = validate_params.build_boxes(result["params"])  # what gets pasted in the shell, for view/copy
+    result["boxes"] = boxes_for(repo, result["params"])  # what gets pasted in the shell, for view/copy
     result.pop("params")
+    result["repo"] = repo
     result["swaps"] = result.get("swaps") or {}  # the UI sends these back when mounting
     result["report"] = report
     result["counts"] = count_levels(report)
     return result
 
 
-def handle_retest(kit_id):
+def servers_up(cfg):
+    import socket
+    for url in (cfg["shell"], cfg["bff"]):
+        try:
+            socket.create_connection(("localhost", int(url.rsplit(":", 1)[1])), timeout=1).close()
+        except OSError:
+            return False
+    return True
+
+
+def handle_retest(kit_id, repo="rate-plan"):
     """Mount the kit unchanged in a headless Chrome. On a pass, stamp today's date on the kit."""
     import datetime
-    bank = json.loads(validate_params.BANK.read_text())
+    cfg = load_repo(repo)
+    if not servers_up(cfg):  # a stopped server says nothing about the kit, so do not call it failed
+        return {"status": "unreachable", "result": f"The {repo} shell ({cfg['shell']}) and BFF ({cfg['bff']}) are not both running. Start them, then re-test."}
+    bank_path = load_repo(repo)["bank_path"]
+    bank = json.loads(bank_path.read_text())
     kit = next((k for k in bank["scenarios"] if k["id"] == kit_id and (k.get("verified") or k.get("status") == "stale")), None)
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(validate_params.build_boxes(kit["initParams"]), f)
+        json.dump(kit["initParams"] if repo == "addons" else validate_params.build_boxes(kit["initParams"]), f)
     try:
-        out = subprocess.run(["node", str(SHELL_RUNNER), f.name, "--headless", "--close"],
+        out = subprocess.run(runner_cmd(repo, f.name, "--headless", "--close"),
                              capture_output=True, text=True, timeout=180).stdout
     finally:
         Path(f.name).unlink(missing_ok=True)
@@ -84,26 +125,25 @@ def handle_retest(kit_id):
         kit["verifiedOn"] = kit["lastTested"] = datetime.date.today().isoformat()
         kit["result"] = result.replace("RESULT: ", "")
         kit["verified"], kit["status"] = True, "ok"
-        validate_params.BANK.write_text(json.dumps(bank, indent=2, ensure_ascii=False))
+        bank_path.write_text(json.dumps(bank, indent=2, ensure_ascii=False))
     return {"status": "ok" if ok else "failed", "result": result.replace("RESULT: ", ""), "verifiedOn": kit.get("verifiedOn")}
 
 
-def handle_mount(kit_id, swaps=None):
-    bank = json.loads(validate_params.BANK.read_text())
+def handle_mount(kit_id, swaps=None, repo="rate-plan"):
+    bank = json.loads(load_repo(repo)["bank_path"].read_text())
     kit = next((k for k in bank.get("scenarios", []) if k.get("id") == kit_id and k.get("verified")), None)
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
-    params, _applied, _refused = swap_params.apply_swaps(kit["initParams"], swaps or {})
-    boxes = validate_params.build_boxes(params)
+    params, applied, _refused = swap_params.apply_swaps(kit["initParams"], swaps or {}, None, repo)
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(boxes, f)
+        json.dump(params if repo == "addons" else validate_params.build_boxes(params), f)
         boxes_file = f.name
 
     job_id = uuid.uuid4().hex[:8]
-    JOBS[job_id] = {"lines": [], "done": False}
+    JOBS[job_id] = {"lines": [], "done": False, "repo": repo, "kitId": kit_id, "params": params, "applied": applied}
     try:
         proc = subprocess.Popen(
-            ["node", str(SHELL_RUNNER), boxes_file],
+            runner_cmd(repo, boxes_file),
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, bufsize=1,
         )
     except FileNotFoundError:
@@ -119,6 +159,50 @@ def handle_mount(kit_id, swaps=None):
 
     threading.Thread(target=pump, daemon=True).start()
     return {"status": "started", "jobId": job_id}
+
+
+def handle_save(job_id):
+    """Save a swapped kit that just mounted OK as a new verified kit. The verdict comes from the job's own
+    RESULT line, never from the browser, so only a real passing mount can make a kit verified."""
+    import datetime
+    job = JOBS.get(job_id)
+    if not job:
+        return {"status": "error", "message": "Unknown mount. Mount the kit again, then save."}
+    result = next((l for l in job["lines"] if l.startswith("RESULT:")), "")
+    if "MOUNTED OK" not in result:
+        return {"status": "error", "message": "Only a mount that passed can be saved as verified."}
+    bank_path = load_repo(job["repo"])["bank_path"]
+    with CHECK_LOCK:
+        bank = json.loads(bank_path.read_text())
+        base = next(k for k in bank["scenarios"] if k["id"] == job["kitId"])
+        if job["params"] == base["initParams"]:
+            return {"status": "error", "message": "No values changed, so this is already a verified kit. Use Re-test instead."}
+        applied = job["applied"]
+        today = datetime.date.today().isoformat()
+        new_id = base["id"] + "+" + "-".join(f"{a['field']}-{a['option']}" for a in applied)
+        tags = dict(base.get("tags", {}))
+        for a in applied:  # keep the tags the picker searches by in step with the swapped values
+            if a["field"] in ("province", "transactionType") and a["field"] in tags:
+                tags[a["field"]] = a["option"].upper()
+        name = base["name"]
+        rules = swap_params.load_rules(job["repo"])["swappable"]
+        for a in applied:  # say the new value in the name too, so the picker is not told "Ontario" for a BC kit
+            if a["field"] in ("province", "transactionType") and a["field"] in tags:
+                opts = rules[a["field"]]["options"]
+                was = opts.get(str(base["tags"][a["field"]]).lower(), {}).get("words", [])
+                now = opts.get(a["option"].lower(), {}).get("words", [])
+                if was and now:
+                    word = max(now, key=len)
+                    name = re.sub(max(was, key=len), word.title() if a["field"] == "province" else word, name, flags=re.I)
+        name += f" (swapped: {', '.join(a['field'] + '=' + a['option'] for a in applied)})"
+        kit = {**base, "id": new_id, "name": name,
+               "tags": tags, "verified": True, "status": "ok", "verifiedOn": today, "lastTested": today, "lastResult": "pass",
+               "result": result.replace("RESULT: ", ""), "initParams": job["params"],
+               "source": f"Saved from the chat UI on {today}: kit {base['id']} with swaps "
+                         + ", ".join(f"{a['field']}={a['option']}" for a in applied) + ". Mounted OK in the test shell."}
+        bank["scenarios"] = [k for k in bank["scenarios"] if k["id"] != new_id] + [kit]  # saving again replaces, never duplicates
+        bank_path.write_text(json.dumps(bank, indent=2, ensure_ascii=False))
+    return {"status": "ok", "kitId": new_id, "name": kit["name"]}
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -143,21 +227,28 @@ class Handler(BaseHTTPRequestHandler):
             message = str(body.get("message", "")).strip()
             if not message:
                 return self._send(400, {"status": "error", "message": "Type what you need first."})
-            return self._send(200, handle_chat(message))
+            try:
+                return self._send(200, handle_chat(message, str(body.get("repo") or "rate-plan")))
+            except ValueError as e:
+                return self._send(400, {"status": "error", "message": str(e)})
         if self.path == "/api/retest":
             with CHECK_LOCK:
-                return self._send(200, handle_retest(str(body.get("kitId", ""))))
+                return self._send(200, handle_retest(str(body.get("kitId", "")), str(body.get("repo") or "rate-plan")))
         if self.path == "/api/capture":
             try:
                 with CHECK_LOCK:
                     return self._send(200, capture.capture(body.get("bootstrap"), body.get("initialize")))
             except ValueError as e:
                 return self._send(400, {"status": "error", "message": str(e)})
+        if self.path == "/api/save":
+            return self._send(200, handle_save(str(body.get("jobId", ""))))
         if self.path == "/api/mount":
-            return self._send(200, handle_mount(str(body.get("kitId", "")), body.get("swaps") or {}))
+            return self._send(200, handle_mount(str(body.get("kitId", "")), body.get("swaps") or {}, str(body.get("repo") or "rate-plan")))
         self._send(404, {"status": "error", "message": "Not found"})
 
     def do_GET(self):
+        if self.path == "/api/repos":
+            return self._send(200, [{"name": n, "title": load_repo(n)["title"]} for n in paths.repo_names()])
         if self.path.startswith("/api/mount/"):
             job = JOBS.get(self.path.rsplit("/", 1)[1])
             if not job:

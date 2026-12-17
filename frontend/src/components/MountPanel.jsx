@@ -1,9 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { startMount, getMount } from '../api.js';
+import { startMount, getMount, saveKit } from '../api.js';
 
 // Button that opens Chrome on the test shell and mounts the kit, then shows the shell's verdict.
-export default function MountPanel({ kitId, swaps }) {
+export default function MountPanel({ kitId, swaps, repo }) {
   const [state, setState] = useState({ phase: 'idle', lines: [], result: null, error: null });
+  const [job, setJob] = useState(null);
+  const [saved, setSaved] = useState(null);
   const timer = useRef(null);
 
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -11,8 +13,10 @@ export default function MountPanel({ kitId, swaps }) {
   async function mount() {
     setState({ phase: 'running', lines: [], result: null, error: null });
     try {
-      const { jobId, status, message } = await startMount(kitId, swaps);
+      const { jobId, status, message } = await startMount(kitId, swaps, repo);
       if (status === 'error') throw new Error(message);
+      setJob(jobId);
+      setSaved(null);
       poll(jobId);
     } catch (err) {
       setState({ phase: 'idle', lines: [], result: null, error: err.message });
@@ -32,6 +36,15 @@ export default function MountPanel({ kitId, swaps }) {
   }
 
   const ok = state.result?.includes('MOUNTED OK');
+  const hasSwaps = Object.keys(swaps || {}).length > 0;
+
+  async function save() {
+    try {
+      setSaved(await saveKit(job));
+    } catch (err) {
+      setSaved({ status: 'error', message: err.message });
+    }
+  }
   // Alerts the BFF raised during the mount. "MOUNTED OK" can hide them (e.g. a discount call that failed).
   const alerts = [...new Set(state.lines.filter((l) => /alert:|bffError:|downstream /.test(l)).map((l) => l.trim().replace(/^alert:\s*/, '')))];
   return (
@@ -44,6 +57,14 @@ export default function MountPanel({ kitId, swaps }) {
       {state.result && (
         <p className={`verdict ${ok ? 'verdict-ok' : 'verdict-bad'}`} role="status">{state.result.replace('RESULT: ', '')}</p>
       )}
+      {ok && hasSwaps && !saved?.kitId && (
+        <p className="retest">
+          <button type="button" className="btn" onClick={save}>Save as verified kit</button>
+          <span className="hint">Adds this swapped version to the bank so the picker can offer it.</span>
+        </p>
+      )}
+      {saved?.kitId && <p className="verdict verdict-ok" role="status">Saved as a verified kit: {saved.name}</p>}
+      {saved?.status === 'error' && <p className="error-text" role="alert">{saved.message}</p>}
       {alerts.length > 0 && (
         <div className="mount-alerts" role="alert">
           {alerts.map((a) => <p key={a}><span className="badge badge-warn">Alert</span> {a}</p>)}

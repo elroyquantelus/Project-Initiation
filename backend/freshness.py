@@ -30,3 +30,18 @@ def problem(entry, limit, today=None):
     if age is not None and age >= limit:
         return f"last tested {age} days ago (limit {limit})"
     return None
+
+
+def badge(entry, limit, today=None):
+    """What the UI shows on a kit card: {state, ageDays, limit, text}.
+    failed = marked stale (a re-check failed), old = past the age limit, untested = no date, fresh = inside the limit."""
+    age = age_days(entry, today)
+    if entry.get("status") == "stale":
+        state, text = "failed", f"Failed its last re-test ({entry.get('lastTested')}). Do not trust it."
+    elif age is None:
+        state, text = "untested", "Never tested"
+    elif age >= limit:
+        state, text = "old", f"Last tested {age} days ago (limit {limit}). Re-test it."
+    else:
+        state, text = "fresh", "Tested today" if age == 0 else f"Tested {age} day{'s' if age != 1 else ''} ago"
+    return {"state": state, "ageDays": age, "limit": limit, "text": text}

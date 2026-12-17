@@ -1,0 +1,224 @@
+{
+  "_meta": {
+    "repo": "addons",
+    "maxAgeDays": 7,
+    "note": "Kits for the add-ons MFE. Same shape as init-params.bank.json scenarios so the AI picker works the same way."
+  },
+  "scenarios": [
+    {
+      "id": "addons-wireline-on-koodo-act",
+      "name": "Koodo Wireline add-ons, Ontario, activation",
+      "verified": true,
+      "status": "ok",
+      "verifiedOn": "2026-12-17",
+      "lastTested": "2026-12-17",
+      "environment": "itn01",
+      "result": "MOUNTED OK (2 add-on(s) loaded)",
+      "tags": {
+        "province": "ON",
+        "productFamilyName": "Wireline",
+        "brand": "Koodo",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "source": "Params from the QA dev (Sai), described by her as older. quoteId was not part of the replayed call, so it is not proven valid.",
+      "knownIssues": [
+        "Plan 8fbd4a12-a128-490d-a62b-e36ddbc1140c is not in the rate plan bank; its segment bb08e53d is the Mobility segment.",
+        "selectedOptionalAddOns has no shell sample and must be set to [] by hand.",
+        "productFamilyName must be Mobility, Wireline or Over the Top. 'Over the Top (OTT)' (shown in the shell) gets HTTP 400."
+      ],
+      "initParams": {
+        "accountLevelDetails": {
+          "billingAccountNumber": "",
+          "accountType": "I",
+          "accountSubType": "R",
+          "billingProvinceCode": "",
+          "billingCity": "",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true
+        },
+        "allowSubscriberSelection": false,
+        "channelId": "CPMS_ORGTYENAME_Dir",
+        "customerId": "",
+        "enableSingleClickNavigation": false,
+        "hideAddOnCategories": false,
+        "hideKoodoChoiceAddonsInd": true,
+        "hideRatePlanBanner": true,
+        "mfeBrand": "Koodo",
+        "mfeContentfulConfig": {
+          "provinceCd": "on"
+        },
+        "mfeLang": "en",
+        "mfeSnapshotID": "",
+        "mfeTheme": "koodo",
+        "mfeUnleashOverrideConfig": {
+          "enableFeatures": [
+            "usePostMethodInGetCalls"
+          ]
+        },
+        "operationMode": "addOnSelection",
+        "productFamilyName": "Wireline",
+        "quoteId": "149972c5-d0c7-4ef2-963b-8bfe46711b5b",
+        "salesChannel": {
+          "role": "User",
+          "channelContributionCd": "",
+          "channelOrganizationTypeCd": "DL",
+          "channelOrganizationInternalId": "10351326",
+          "channelOrganizationNumber": "02995",
+          "outletAssociatedProvinces": [
+            "ON"
+          ],
+          "loginId": "bob168dp",
+          "salesRepId": "2GGT",
+          "salesRepInternalId": "11980905",
+          "salesRepAssociatedOutlet": [
+            {
+              "outletInternalId": "11980934",
+              "channelOutletId": "1100039312"
+            }
+          ],
+          "salesRepPortalLanguage": "EN",
+          "assistedChannelInd": true,
+          "isDSEnabled": true
+        },
+        "selectedOptionalAddOns": [],
+        "showSingleSubscriber": false,
+        "standaloneKoodoChoiceAddonsFlowInd": false,
+        "subscribers": [
+          {
+            "subscriberBusinessGroupId": "f9e91655-2d38-4a27-a046-f3acfd8350d7",
+            "selectedProductTypeIds": [
+              "f0a9939c-bce2-4f30-84cf-969b672064f4",
+              "ee73546a-154c-44b3-bdf7-499cce02120a"
+            ],
+            "subscriberAlias": "User 2",
+            "marketingBundleId": "48fd20e5-9e3a-4e51-98ae-c30e17fbcdea",
+            "ratePlanProductOfferingId": "8fbd4a12-a128-490d-a62b-e36ddbc1140c",
+            "selectedProvinceCode": "ON",
+            "selectedCity": "TORONTO",
+            "selectedMarketSegmentId": "bb08e53d-0f4c-4486-bd0d-5c039a1809ac",
+            "virtualSubscriberInd": false,
+            "couponCodeDetails": [
+              {
+                "tag": [
+                  "tag1"
+                ],
+                "entity": [
+                  "Promotion",
+                  "Promotion1"
+                ],
+                "couponCode": "Today",
+                "validationCode": "",
+                "purpose_of_use": [
+                  "ADD_ON1",
+                  "ADD_ON2"
+                ]
+              }
+            ]
+          }
+        ],
+        "tmfVersionName": "active",
+        "transactionType": "ACT"
+      }
+    },
+    {
+      "id": "addons-mobility-on-telus-act",
+      "name": "Telus Mobility add-ons, Ontario, activation",
+      "verified": true,
+      "status": "ok",
+      "verifiedOn": "2026-12-17",
+      "environment": "itn01",
+      "result": "MOUNTED OK (3 add-on(s) loaded)",
+      "tags": {
+        "province": "ON",
+        "productFamilyName": "Mobility",
+        "brand": "Telus",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "source": "Built from the Koodo Wireline kit with the brand, plan ID, product type and family changed together.",
+      "knownIssues": [
+        "Plan b7c000e4 comes from the rate plan bank, qualified there for channel 00032; add-ons accepted it with channel Dir.",
+        "Add-on product type f0a9939c gives 3 add-ons for Mobility; ee73546a (used by the Wireline kit) gives 0. The rate plan's own product type (1a3894f0) gives 0. With no product type the call returns 4, but the MFE always sends one."
+      ],
+      "initParams": {
+        "accountLevelDetails": {
+          "billingAccountNumber": "",
+          "accountType": "I",
+          "accountSubType": "R",
+          "billingProvinceCode": "",
+          "billingCity": "",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true
+        },
+        "allowSubscriberSelection": false,
+        "channelId": "CPMS_ORGTYENAME_Dir",
+        "customerId": "",
+        "enableSingleClickNavigation": false,
+        "hideAddOnCategories": false,
+        "hideKoodoChoiceAddonsInd": true,
+        "hideRatePlanBanner": true,
+        "mfeBrand": "Telus",
+        "mfeContentfulConfig": {
+          "provinceCd": "on"
+        },
+        "mfeLang": "en",
+        "mfeSnapshotID": "",
+        "mfeTheme": "allium",
+        "mfeUnleashOverrideConfig": {
+          "enableFeatures": [
+            "usePostMethodInGetCalls"
+          ]
+        },
+        "operationMode": "addOnSelection",
+        "productFamilyName": "Mobility",
+        "quoteId": "149972c5-d0c7-4ef2-963b-8bfe46711b5b",
+        "salesChannel": {
+          "role": "User",
+          "channelContributionCd": "",
+          "channelOrganizationTypeCd": "DL",
+          "channelOrganizationInternalId": "10351326",
+          "channelOrganizationNumber": "02995",
+          "outletAssociatedProvinces": [
+            "ON"
+          ],
+          "loginId": "bob168dp",
+          "salesRepId": "2GGT",
+          "salesRepInternalId": "11980905",
+          "salesRepAssociatedOutlet": [
+            {
+              "outletInternalId": "11980934",
+              "channelOutletId": "1100039312"
+            }
+          ],
+          "salesRepPortalLanguage": "EN",
+          "assistedChannelInd": true,
+          "isDSEnabled": true
+        },
+        "selectedOptionalAddOns": [],
+        "showSingleSubscriber": false,
+        "standaloneKoodoChoiceAddonsFlowInd": false,
+        "subscribers": [
+          {
+            "subscriberBusinessGroupId": "f9e91655-2d38-4a27-a046-f3acfd8350d7",
+            "selectedProductTypeIds": [
+              "f0a9939c-bce2-4f30-84cf-969b672064f4"
+            ],
+            "subscriberAlias": "User 1",
+            "marketingBundleId": "48fd20e5-9e3a-4e51-98ae-c30e17fbcdea",
+            "ratePlanProductOfferingId": "b7c000e4-4b58-49bd-8a90-1d8c03aacda7",
+            "selectedProvinceCode": "ON",
+            "selectedCity": "TORONTO",
+            "selectedMarketSegmentId": "bb08e53d-0f4c-4486-bd0d-5c039a1809ac",
+            "virtualSubscriberInd": false
+          }
+        ],
+        "tmfVersionName": "active",
+        "transactionType": "ACT"
+      },
+      "lastTested": "2026-12-17"
+    }
+  ]
+}

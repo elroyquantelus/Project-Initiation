@@ -4,10 +4,18 @@ import RetestButton from './RetestButton.jsx';
 import { useState } from 'react';
 import { ParamsToggle, ParamsView } from './ParamsPanel.jsx';
 
+const BADGE_LABEL = { fresh: 'Fresh', old: 'Old', failed: 'Failed', untested: 'Untested' };
+const BADGE_CLASS = { fresh: 'badge-ok', old: 'badge-warn', failed: 'badge-bad', untested: 'badge-warn' };
+
 // The assistant's answer when it picked a kit: what it is, why, the file checks, and the mount button.
 export default function KitCard({ result }) {
   const { kit, reason, report, counts, applied = [], refused = [], unmet = [], swaps = {}, changes = [], boxes } = result;
   const [showParams, setShowParams] = useState(false);
+  const [fresh, setFresh] = useState(kit.freshness);
+  // A re-test from this card changes the badge straight away; the bank is updated by the server.
+  const onRetest = (out) => setFresh(out.status === 'ok'
+    ? { state: 'fresh', text: 'Tested today' }
+    : { state: 'failed', text: 'Failed its last re-test. Do not trust it.' });
   return (
     <article className="kit-card">
       <header>
@@ -28,7 +36,8 @@ export default function KitCard({ result }) {
 
       <p className="why">{reason}</p>
       <p className="verified">
-        <span className="badge badge-ok">Verified</span> {kit.verifiedOn} on {kit.environment}
+        {fresh && <span className={`badge ${BADGE_CLASS[fresh.state]}`} title={fresh.text}>{BADGE_LABEL[fresh.state]}</span>}{' '}
+        {fresh?.text?.replace(/\.$/, '')}. Verified {kit.verifiedOn} on {kit.environment}
         {kit.result ? ` · ${kit.result}` : ''}
       </p>
 
@@ -63,8 +72,8 @@ export default function KitCard({ result }) {
       <ValidationReport report={report} counts={counts} />
       <div className="card-actions">
         <div className="card-actions-main">
-          <MountPanel kitId={kit.id} swaps={swaps} />
-          <RetestButton kitId={kit.id} verifiedOn={kit.verifiedOn} />
+          <MountPanel kitId={kit.id} swaps={swaps} repo={result.repo} />
+          <RetestButton kitId={kit.id} verifiedOn={kit.verifiedOn} repo={result.repo} onResult={onRetest} />
         </div>
         {boxes && <ParamsToggle open={showParams} onClick={() => setShowParams((v) => !v)} />}
       </div>
