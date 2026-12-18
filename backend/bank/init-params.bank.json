@@ -7105,10 +7105,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-06",
+      "verifiedOn": "2026-12-18",
       "environment": "itn01",
       "result": "MOUNTED OK (20 rate plan(s) loaded)",
-      "lastTested": "2026-12-06",
+      "lastTested": "2026-12-18",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7215,10 +7215,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-04",
+      "verifiedOn": "2026-12-18",
       "environment": "itn01",
       "result": "MOUNTED OK (8 rate plan(s) loaded)",
-      "lastTested": "2026-12-04",
+      "lastTested": "2026-12-18",
       "lastResult": "fail",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7315,10 +7315,10 @@
         "customerCategory": "Consumer"
       },
       "verified": true,
-      "verifiedOn": "2026-12-05",
+      "verifiedOn": "2026-12-18",
       "environment": "itn01",
       "result": "MOUNTED OK (11 rate plan(s) loaded)",
-      "lastTested": "2026-12-05",
+      "lastTested": "2026-12-18",
       "lastResult": "pass",
       "knownIssues": [
         "As pasted, accountLevelDetails had no accountType and the BFF answered HTTP 400 'No accountTypeCd provided'. accountType, accountSubType, chargingType and the other account fields were copied from the Mobility kit and provinceStateCode set to MB.",
