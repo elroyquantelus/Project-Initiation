@@ -2,7 +2,8 @@
   "_meta": {
     "repo": "addons",
     "maxAgeDays": 7,
-    "note": "Kits for the add-ons MFE. Same shape as init-params.bank.json scenarios so the AI picker works the same way."
+    "note": "Kits for the add-ons MFE. Same shape as init-params.bank.json scenarios so the AI picker works the same way.",
+    "demoData": "DEMO BRANCH ONLY: some stamps were changed by hand to show the old/failed badges. Never merge to main."
   },
   "scenarios": [
     {
@@ -10,8 +11,8 @@
       "name": "Koodo Wireline add-ons, Ontario, activation",
       "verified": true,
       "status": "ok",
-      "verifiedOn": "2026-12-17",
-      "lastTested": "2026-12-17",
+      "verifiedOn": "2026-12-08",
+      "lastTested": "2026-12-08",
       "environment": "itn01",
       "result": "MOUNTED OK (2 add-on(s) loaded)",
       "tags": {

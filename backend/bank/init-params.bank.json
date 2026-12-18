@@ -36,7 +36,8 @@
         "testedWith": "the request the ID was put into"
       },
       "rule": "An entry older than maxAgeDays, or marked stale, gets a warning in the file checks. Run: venv/bin/python recheck.py"
-    }
+    },
+    "demoData": "DEMO BRANCH ONLY: some stamps were changed by hand to show the old/failed badges. Never merge to main."
   },
   "bootstrap": {
     "hostId": [
@@ -7216,9 +7217,9 @@
       "verified": true,
       "verifiedOn": "2026-12-17",
       "environment": "itn01",
-      "result": "MOUNTED OK (8 rate plan(s) loaded)",
-      "lastTested": "2026-12-17",
-      "lastResult": "pass",
+      "result": "DEMO: 0 rate plan(s) returned on re-test",
+      "lastTested": "2026-12-18",
+      "lastResult": "fail",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
         "channelId uses the CPMS_CHANNELORGCODE_ format, which appears nowhere else in the bank."
@@ -7302,7 +7303,7 @@
         "commitOnSwitchPlanButtonClickInd": false
       },
       "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell.",
-      "status": "ok"
+      "status": "stale"
     },
     {
       "id": "wireline-optik-mb-consumer-act",
@@ -7314,10 +7315,10 @@
         "customerCategory": "Consumer"
       },
       "verified": true,
-      "verifiedOn": "2026-12-16",
+      "verifiedOn": "2026-12-05",
       "environment": "itn01",
       "result": "MOUNTED OK (11 rate plan(s) loaded)",
-      "lastTested": "2026-12-16",
+      "lastTested": "2026-12-05",
       "lastResult": "pass",
       "knownIssues": [
         "As pasted, accountLevelDetails had no accountType and the BFF answered HTTP 400 'No accountTypeCd provided'. accountType, accountSubType, chargingType and the other account fields were copied from the Mobility kit and provinceStateCode set to MB.",
