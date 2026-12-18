@@ -66,7 +66,7 @@ Incompatible: province `bc` with productType `internet` (0 plans in replay).
 - `bank/`: `init-params.bank.json`, `swap-rules.json`, `shell-defaults.json`, `market-segments.json`, `segment-support.json` (reference), `swap-results.json` (old log, reference).
 - `shell-runner/validate-in-shell.js`: headless or visible Playwright mount.
 - Research scripts in `backend/research/`: `chain_check.py` (quick BFF replay, ~2 s), `swap_finder.py` (category × transaction), `product_finder.py`, `combo_finder.py`, `swap_mount_test.py`. Battery: `backend/tests/test_battery.py` (16 prompts, `--mount`).
-- `backend/runs/`: replay captures and results. Key file `mobility-on-act.request.json` (real MFE → BFF capture, base for all finders; contains encoded customer ID and phone from shell samples, so check before any commit). Others: `combo-finder.json`, `swap-finder.json`, `product-finder.json`, `last-chain-check.json`, `paste/*.txt`. `ott-on.request.json` is a bad capture, ignore.
+- `backend/runs/` (git-ignored, local only): replay captures and results. Key file `mobility-on-act.request.json` (real MFE → BFF capture, base for all finders; contains encoded customer ID and phone from shell samples, so check before any commit). Others: `combo-finder.json`, `swap-finder.json`, `product-finder.json`, `last-chain-check.json`, `paste/*.txt`. `ott-on.request.json` is a bad capture, ignore.
 - `frontend/src`: React/Vite on 5173. `KitCard.jsx`, `ParamsPanel.jsx` (view and copy init params), `RetestButton.jsx`, `MountPanel.jsx`, `api.js`, `styles.css`.
 
 ## Done in phase 2

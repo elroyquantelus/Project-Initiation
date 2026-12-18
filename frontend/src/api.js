@@ -20,3 +20,6 @@ export const startMount = (kitId, swaps = {}, repo = 'rate-plan') => post('/api/
 export const getMount = (jobId) => request(`/api/mount/${jobId}`);
 export const retestKit = (kitId, repo = 'rate-plan') => post('/api/retest', { kitId, repo });
 export const saveKit = (jobId) => post('/api/save', { jobId });
+export const getHealth = () => request('/api/health');
+export const retestStale = (repo) => post('/api/retest-stale', { repo });
+export const getRetestStale = (jobId) => request(`/api/retest-stale/${jobId}`);

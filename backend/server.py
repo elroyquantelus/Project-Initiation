@@ -3,6 +3,9 @@
 
   POST /api/chat        {"message": "..."}  -> LLM picks a verified kit, then the file checks run on it
   POST /api/mount       {"kitId": "..."}    -> opens Chrome and mounts that kit in the test shell
+  GET  /api/health                          -> every kit with its freshness badge (the dashboard)
+  POST /api/retest-stale {"repo"?}          -> re-tests every old, failed or untested kit in the background
+  GET  /api/retest-stale/<id>               -> progress of that batch
   POST /api/save        {"jobId": "..."}    -> a swapped kit that mounted OK becomes a new verified kit
   GET  /api/mount/<id>                      -> progress lines from that mount
 
@@ -17,7 +20,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import addons
+import adapters
 import ask_llm
 import freshness
 import paths
@@ -55,14 +58,12 @@ def diff_params(before, after):
 
 
 def checks(repo, params):
-    return addons.run_checks(params) if repo == "addons" else validate_params.run_checks(params)
+    return adapters.load(repo).run_checks(params)
 
 
 def boxes_for(repo, params):
-    """What gets pasted in the shell. Add-ons has no Single Click Mount, so only the Initialize form values matter."""
-    if repo == "addons":
-        return {"bootstrap": json.dumps({"mfeProxyUrl": "/proxyApi"}), "initialize": json.dumps(params), "display": '"edit"', "instance": '"default"'}
-    return validate_params.build_boxes(params)
+    """What the UI shows to copy into the shell."""
+    return adapters.load(repo).boxes(params)
 
 
 def runner_cmd(repo, boxes_file, *flags):
@@ -85,6 +86,7 @@ def handle_chat(message, repo="rate-plan"):
     result["boxes"] = boxes_for(repo, result["params"])  # what gets pasted in the shell, for view/copy
     result.pop("params")
     result["repo"] = repo
+    result["repoTitle"] = load_repo(repo)["title"]  # shown on the card so you can see which MFE the kit is for
     result["swaps"] = result.get("swaps") or {}  # the UI sends these back when mounting
     result["report"] = report
     result["counts"] = count_levels(report)
@@ -113,7 +115,7 @@ def handle_retest(kit_id, repo="rate-plan"):
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(kit["initParams"] if repo == "addons" else validate_params.build_boxes(kit["initParams"]), f)
+        json.dump(adapters.load(repo).mount_input(kit["initParams"]), f)
     try:
         out = subprocess.run(runner_cmd(repo, f.name, "--headless", "--close"),
                              capture_output=True, text=True, timeout=180).stdout
@@ -136,7 +138,7 @@ def handle_mount(kit_id, swaps=None, repo="rate-plan"):
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     params, applied, _refused = swap_params.apply_swaps(kit["initParams"], swaps or {}, None, repo)
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(params if repo == "addons" else validate_params.build_boxes(params), f)
+        json.dump(adapters.load(repo).mount_input(params), f)
         boxes_file = f.name
 
     job_id = uuid.uuid4().hex[:8]
@@ -159,6 +161,62 @@ def handle_mount(kit_id, swaps=None, repo="rate-plan"):
 
     threading.Thread(target=pump, daemon=True).start()
     return {"status": "started", "jobId": job_id}
+
+
+def mark_failed(repo, kit_id, result, today=None):
+    """A kit that failed its mount is marked stale and unverified, so the picker stops offering it. Caller holds CHECK_LOCK."""
+    import datetime
+    bank_path = load_repo(repo)["bank_path"]
+    bank = json.loads(bank_path.read_text())
+    kit = next(k for k in bank["scenarios"] if k["id"] == kit_id)
+    kit.update(verified=False, status="stale", lastTested=(today or datetime.date.today()).isoformat(), lastResult=result)
+    bank_path.write_text(json.dumps(bank, indent=2, ensure_ascii=False))
+
+
+def handle_health():
+    """Every kit in every repo with its freshness badge, for the dashboard."""
+    out = []
+    for name in paths.repo_names():
+        cfg = load_repo(name)
+        bank = json.loads(cfg["bank_path"].read_text())
+        limit = freshness.max_age(bank)
+        kits = []
+        for k in bank["scenarios"]:
+            if k.get("verified") or k.get("status") == "stale":
+                badge = freshness.badge(k, limit)
+            else:
+                badge = {"state": "unverified", "ageDays": None, "limit": limit, "text": "Not verified yet"}
+            kits.append({"id": k["id"], "name": k["name"], "tags": k.get("tags", {}), "badge": badge,
+                         "lastTested": k.get("lastTested") or k.get("verifiedOn"), "environment": k.get("environment"),
+                         "result": k.get("lastResult") if k.get("status") == "stale" else k.get("result")})
+        out.append({"name": name, "title": cfg["title"], "limit": limit, "serversUp": servers_up(cfg),
+                    "shell": cfg["shell"], "bff": cfg["bff"], "kits": kits})
+    return out
+
+
+def handle_retest_stale(repo=None):
+    """Re-test every kit that is old, failed or never tested, one after the other, in the background."""
+    items = [{"repo": r["name"], "kit": k["id"], "name": k["name"], "status": "queued", "result": ""}
+             for r in handle_health() if not repo or r["name"] == repo
+             for k in r["kits"] if k["badge"]["state"] in ("old", "failed", "untested")]
+    if not items:
+        return {"status": "ok", "count": 0}
+    job_id = uuid.uuid4().hex[:8]
+    JOBS[job_id] = {"items": items, "done": False}
+
+    def run():
+        for it in items:
+            it["status"] = "running"
+            with CHECK_LOCK:
+                out = handle_retest(it["kit"], it["repo"])
+                if out["status"] == "failed":
+                    mark_failed(it["repo"], it["kit"], out["result"])
+            it["status"] = {"ok": "ok", "failed": "failed", "unreachable": "skipped"}.get(out["status"], "failed")
+            it["result"] = out["result"]
+        JOBS[job_id]["done"] = True
+
+    threading.Thread(target=run, daemon=True).start()
+    return {"status": "started", "jobId": job_id, "count": len(items)}
 
 
 def handle_save(job_id):
@@ -240,6 +298,8 @@ class Handler(BaseHTTPRequestHandler):
                     return self._send(200, capture.capture(body.get("bootstrap"), body.get("initialize")))
             except ValueError as e:
                 return self._send(400, {"status": "error", "message": str(e)})
+        if self.path == "/api/retest-stale":
+            return self._send(200, handle_retest_stale(body.get("repo") or None))
         if self.path == "/api/save":
             return self._send(200, handle_save(str(body.get("jobId", ""))))
         if self.path == "/api/mount":
@@ -248,7 +308,14 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/repos":
-            return self._send(200, [{"name": n, "title": load_repo(n)["title"]} for n in paths.repo_names()])
+            return self._send(200, [{"name": n, "title": load_repo(n)["title"], "suggestions": load_repo(n).get("suggestions", [])} for n in paths.repo_names()])
+        if self.path == "/api/health":
+            return self._send(200, handle_health())
+        if self.path.startswith("/api/retest-stale/"):
+            job = JOBS.get(self.path.rsplit("/", 1)[1])
+            if not job or "items" not in job:
+                return self._send(404, {"status": "error", "message": "Unknown job"})
+            return self._send(200, {"items": job["items"], "done": job["done"]})
         if self.path.startswith("/api/mount/"):
             job = JOBS.get(self.path.rsplit("/", 1)[1])
             if not job:

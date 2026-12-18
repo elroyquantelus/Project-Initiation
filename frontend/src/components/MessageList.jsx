@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { Stack } from '@mui/material';
 import MessageBubble from './MessageBubble.jsx';
 
 export default function MessageList({ messages }) {
@@ -8,11 +9,11 @@ export default function MessageList({ messages }) {
   }, [messages]);
 
   return (
-    <div className="messages" role="log" aria-live="polite" aria-label="Conversation">
+    <Stack role="log" aria-live="polite" aria-label="Conversation" gap={2} sx={{ flex: 1, py: 2 }}>
       {messages.map((m) => (
         <MessageBubble key={m.id} message={m} />
       ))}
-      <div ref={endRef} className="end-anchor" />
-    </div>
+      <div ref={endRef} style={{ scrollMarginBottom: 96 }} />
+    </Stack>
   );
 }

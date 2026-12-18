@@ -29,6 +29,7 @@ Run from backend/:
 """
 import argparse, datetime, json, re, socket, sys
 
+import adapters
 import freshness
 import paths
 import validate_params
@@ -135,10 +136,7 @@ def recheck_kits(args, repo, bank_path, limit, today):
             continue
         status = "ok" if out["status"] == "ok" else "stale"
         if status == "stale":
-            fresh = json.loads(bank_path.read_text())
-            kit = next(x for x in fresh["scenarios"] if x["id"] == k["id"])
-            kit.update(verified=False, status="stale", lastTested=today.isoformat(), lastResult=out["result"])
-            bank_path.write_text(json.dumps(fresh, indent=2, ensure_ascii=False))
+            server.mark_failed(repo, k["id"], out["result"], today)
         rows.append({"kit": k["id"], "status": status, "result": out["result"]})
         print(f"  {status:5} {k['id']}: {out['result']}", flush=True)
     return rows
@@ -172,7 +170,7 @@ def main():
             report["repos"][repo] = {"skipped": True}
             continue
         rep = report["repos"][repo] = {"limitDays": limit}
-        if repo == "rate-plan":  # IDs and plan IDs only exist in the rate plan bank
+        if getattr(adapters.load(repo), "HAS_IDS", False):  # IDs and plan IDs only exist in the rate plan bank
             bank = json.loads(bank_path.read_text())
             rep["ids"] = recheck_ids(args, bank, limit, today)
             if not args.dry_run:
