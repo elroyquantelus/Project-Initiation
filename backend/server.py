@@ -20,7 +20,7 @@ import uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
-import addons
+import adapters
 import ask_llm
 import freshness
 import paths
@@ -58,14 +58,12 @@ def diff_params(before, after):
 
 
 def checks(repo, params):
-    return addons.run_checks(params) if repo == "addons" else validate_params.run_checks(params)
+    return adapters.load(repo).run_checks(params)
 
 
 def boxes_for(repo, params):
-    """What gets pasted in the shell. Add-ons has no Single Click Mount, so only the Initialize form values matter."""
-    if repo == "addons":
-        return {"bootstrap": json.dumps({"mfeProxyUrl": "/proxyApi"}), "initialize": json.dumps(params), "display": '"edit"', "instance": '"default"'}
-    return validate_params.build_boxes(params)
+    """What the UI shows to copy into the shell."""
+    return adapters.load(repo).boxes(params)
 
 
 def runner_cmd(repo, boxes_file, *flags):
@@ -117,7 +115,7 @@ def handle_retest(kit_id, repo="rate-plan"):
     if not kit:
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(kit["initParams"] if repo == "addons" else validate_params.build_boxes(kit["initParams"]), f)
+        json.dump(adapters.load(repo).mount_input(kit["initParams"]), f)
     try:
         out = subprocess.run(runner_cmd(repo, f.name, "--headless", "--close"),
                              capture_output=True, text=True, timeout=180).stdout
@@ -140,7 +138,7 @@ def handle_mount(kit_id, swaps=None, repo="rate-plan"):
         return {"status": "error", "message": f"'{kit_id}' is not a verified kit."}
     params, applied, _refused = swap_params.apply_swaps(kit["initParams"], swaps or {}, None, repo)
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False) as f:
-        json.dump(params if repo == "addons" else validate_params.build_boxes(params), f)
+        json.dump(adapters.load(repo).mount_input(params), f)
         boxes_file = f.name
 
     job_id = uuid.uuid4().hex[:8]
@@ -310,7 +308,7 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_GET(self):
         if self.path == "/api/repos":
-            return self._send(200, [{"name": n, "title": load_repo(n)["title"]} for n in paths.repo_names()])
+            return self._send(200, [{"name": n, "title": load_repo(n)["title"], "suggestions": load_repo(n).get("suggestions", [])} for n in paths.repo_names()])
         if self.path == "/api/health":
             return self._send(200, handle_health())
         if self.path.startswith("/api/retest-stale/"):

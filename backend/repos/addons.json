@@ -7,6 +7,15 @@
   "bff": "http://localhost:3921",
   "mount": "wizard",
   "call": "getAvailableAddOns",
-  "validFamilies": ["Mobility", "Wireline", "Over the Top"],
-  "maxAgeDays": 7
+  "validFamilies": [
+    "Mobility",
+    "Wireline",
+    "Over the Top"
+  ],
+  "maxAgeDays": 7,
+  "adapter": "addons",
+  "suggestions": [
+    "Koodo wireline add-ons in Ontario",
+    "Telus mobility add-ons on the DL channel, as a renewal"
+  ]
 }

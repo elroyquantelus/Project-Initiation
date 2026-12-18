@@ -6716,10 +6716,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-17",
+      "verifiedOn": "2026-12-18",
       "environment": "itn01",
       "result": "MOUNTED OK (6 rate plan(s) loaded)",
-      "lastTested": "2026-12-17",
+      "lastTested": "2026-12-18",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",

@@ -58,7 +58,7 @@ export default function App() {
           )}
         </Stack>
       </Box>
-      {tab === 'chat' ? <ChatWindow messages={messages} busy={busy} onSend={send} repo={repo} /> : <Dashboard />}
+      {tab === 'chat' ? <ChatWindow messages={messages} busy={busy} onSend={send} suggestions={repos.find((r) => r.name === repo)?.suggestions} /> : <Dashboard />}
     </Container>
   );
 }

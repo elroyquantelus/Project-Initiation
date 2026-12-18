@@ -29,6 +29,7 @@ Run from backend/:
 """
 import argparse, datetime, json, re, socket, sys
 
+import adapters
 import freshness
 import paths
 import validate_params
@@ -169,7 +170,7 @@ def main():
             report["repos"][repo] = {"skipped": True}
             continue
         rep = report["repos"][repo] = {"limitDays": limit}
-        if repo == "rate-plan":  # IDs and plan IDs only exist in the rate plan bank
+        if getattr(adapters.load(repo), "HAS_IDS", False):  # IDs and plan IDs only exist in the rate plan bank
             bank = json.loads(bank_path.read_text())
             rep["ids"] = recheck_ids(args, bank, limit, today)
             if not args.dry_run:
