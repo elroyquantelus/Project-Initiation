@@ -4,3 +4,6 @@ backend/shell-runner/node_modules/
 frontend/node_modules/
 frontend/dist/
 __pycache__/
+.DS_Store
+frontend/.vite/
+backend/runs/

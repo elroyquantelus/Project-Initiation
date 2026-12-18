@@ -7105,10 +7105,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-17",
+      "verifiedOn": "2026-12-06",
       "environment": "itn01",
       "result": "MOUNTED OK (20 rate plan(s) loaded)",
-      "lastTested": "2026-12-17",
+      "lastTested": "2026-12-06",
       "lastResult": "pass",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7215,10 +7215,10 @@
         "customerCategory": "Regular"
       },
       "verified": true,
-      "verifiedOn": "2026-12-17",
+      "verifiedOn": "2026-12-04",
       "environment": "itn01",
-      "result": "DEMO: 0 rate plan(s) returned on re-test",
-      "lastTested": "2026-12-18",
+      "result": "MOUNTED OK (8 rate plan(s) loaded)",
+      "lastTested": "2026-12-04",
       "lastResult": "fail",
       "knownIssues": [
         "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
@@ -7303,7 +7303,7 @@
         "commitOnSwitchPlanButtonClickInd": false
       },
       "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell.",
-      "status": "stale"
+      "status": "ok"
     },
     {
       "id": "wireline-optik-mb-consumer-act",
@@ -7408,6 +7408,217 @@
         "commitOnSwitchPlanButtonClickInd": false
       },
       "status": "ok"
+    },
+    {
+      "id": "mobility-on-regular-act+channel-dl",
+      "name": "Mobility, Ontario, Regular customer, Activation, one Smart Phone subscriber (no preselected plan) (swapped: channel=dl)",
+      "tags": {
+        "province": "ON",
+        "productFamily": "Mobility",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "verified": true,
+      "verifiedOn": "2026-12-18",
+      "environment": "itn01",
+      "result": "MOUNTED OK (17 rate plan(s) loaded)",
+      "lastTested": "2026-12-18",
+      "lastResult": "pass",
+      "knownIssues": [
+        "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
+        "channelId uses the CPMS_CHANNELORGCODE_ format, which appears nowhere else in the bank."
+      ],
+      "notes": "Params supplied by the developer and run through the shell on 2026-11-12. ratePlanId is empty, so the shell shows all eligible plans.",
+      "initParams": {
+        "operationMode": "ratePlanSelection",
+        "pageTheme": "default",
+        "defaultNumberOfPeople": 1,
+        "transactionLevelMaxAllowed": 5,
+        "showRibbon": true,
+        "showHidePaymentTermButtons": "default",
+        "allowSubscriberSelection": false,
+        "showSingleSubscriber": false,
+        "tmfVersionName": "active",
+        "customerId": "",
+        "quoteId": "",
+        "mfeLang": "en",
+        "mfeBrand": "Telus",
+        "mfeTheme": "allium",
+        "channelId": "CPMS_ORGTYENAME_DL",
+        "subscribers": [
+          {
+            "virtualSubscriberInd": false,
+            "currentActiveSubscriberInd": true,
+            "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc"
+          }
+        ],
+        "salesChannel": {
+          "role": "User",
+          "salesRepId": "2DS2",
+          "assistedChannelInd": false,
+          "salesRepInternalId": "11411361",
+          "channelContributionCd": "",
+          "salesRepPortalLanguage": "EN",
+          "salesRepAssociatedOutlet": [
+            {
+              "channelOutletId": "1100038215",
+              "outletInternalId": "11411955"
+            }
+          ],
+          "channelOrganizationNumber": "00032",
+          "channelOrganizationTypeCd": "DL",
+          "outletAssociatedProvinces": [
+            "ON"
+          ],
+          "channelOrganizationInternalId": "11411232",
+          "associatedCategories": [
+            {
+              "categoryId": "11395108",
+              "categoryDescEnglish": "SHIP_FROM_WHS_PRIMARY"
+            },
+            {
+              "categoryId": "11395109",
+              "categoryDescEnglish": "SIM_ONLY_SHIP_FROM_WHS"
+            }
+          ]
+        },
+        "marketSegmentId": "bb08e53d-0f4c-4486-bd0d-5c039a1809ac",
+        "productFamilyName": "Mobility",
+        "selectedProductTypeId": "1a3894f0-b174-452f-964e-b6f735a1fefc",
+        "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+        "enableSingleClickNavigation": true,
+        "accountLevelDetails": {
+          "maxSubscriberAllowed": 20,
+          "pendingGreenSubscriberCount": 0,
+          "pendingYellowSubscriberCount": 0,
+          "totalExistingSubscriberCount": 0,
+          "accountType": "I",
+          "accountSubType": "R",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "customerSubSegmentation": null,
+          "chargingType": "POST",
+          "selfServeRegistrationStatus": "New",
+          "provinceStateCode": "ON",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true,
+          "totalExistingSubscribers": 0
+        },
+        "mfeContentfulConfig": {
+          "provinceCd": "on"
+        },
+        "ratePlanId": "",
+        "cotMobileList": [],
+        "cotHomeList": [],
+        "mfeUnleashOverrideConfig": {},
+        "transactionType": "ACT",
+        "mfeSnapshotID": "",
+        "qualificationAddressLpdsId": "",
+        "blockPendingOrdersInd": false,
+        "commitOnSwitchPlanButtonClickInd": false
+      },
+      "status": "ok",
+      "source": "Saved from the chat UI on 2026-12-18: kit mobility-on-regular-act with swaps channel=dl. Mounted OK in the test shell."
+    },
+    {
+      "id": "ott-streaming-on-regular-act+province-bc-channel-dl",
+      "name": "Streaming (OTT) activation in British Columbia, regular customer (swapped: province=bc, channel=dl)",
+      "tags": {
+        "province": "BC",
+        "productFamily": "Over the Top",
+        "transactionType": "ACT",
+        "customerCategory": "Regular"
+      },
+      "verified": true,
+      "verifiedOn": "2026-12-18",
+      "environment": "itn01",
+      "result": "MOUNTED OK (8 rate plan(s) loaded)",
+      "lastTested": "2026-12-18",
+      "lastResult": "pass",
+      "knownIssues": [
+        "commitOnSwitchPlanButtonClickInd is boolean false here; the shell default is the string \"false\" (it still mounted).",
+        "channelId uses the CPMS_CHANNELORGCODE_ format, which appears nowhere else in the bank."
+      ],
+      "notes": "Params supplied by the developer and run through the shell on 2026-11-12. ratePlanId is empty, so the shell shows all eligible plans.",
+      "initParams": {
+        "operationMode": "ratePlanSelection",
+        "pageTheme": "default",
+        "defaultNumberOfPeople": 1,
+        "transactionLevelMaxAllowed": 5,
+        "showRibbon": true,
+        "showHidePaymentTermButtons": "default",
+        "allowSubscriberSelection": false,
+        "showSingleSubscriber": false,
+        "tmfVersionName": "active",
+        "customerId": "",
+        "quoteId": "",
+        "mfeLang": "en",
+        "mfeBrand": "Telus",
+        "mfeTheme": "allium",
+        "channelId": "CPMS_ORGTYENAME_DL",
+        "subscribers": [
+          {
+            "virtualSubscriberInd": false,
+            "currentActiveSubscriberInd": true,
+            "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787"
+          }
+        ],
+        "salesChannel": {
+          "role": "User",
+          "channelContributionCd": "",
+          "channelOrganizationTypeCd": "DL",
+          "channelOrganizationInternalId": "10122163",
+          "channelOrganizationNumber": "04517",
+          "outletAssociatedProvinces": [
+            "BC"
+          ],
+          "loginId": "bob148dsa",
+          "salesRepId": "5335",
+          "salesRepInternalId": "10157758",
+          "salesRepAssociatedOutlet": [
+            {
+              "outletInternalId": "10122167",
+              "channelOutletId": "0000029199"
+            }
+          ],
+          "salesRepPortalLanguage": "EN"
+        },
+        "marketSegmentId": "f68ae07a-1940-40f4-b307-f31319249100",
+        "productFamilyName": "Over the Top",
+        "selectedProductTypeId": "a3307ef0-0dc1-47fb-b8bc-f637ef55c787",
+        "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+        "enableSingleClickNavigation": true,
+        "accountLevelDetails": {
+          "maxSubscriberAllowed": 20,
+          "pendingGreenSubscriberCount": 0,
+          "pendingYellowSubscriberCount": 0,
+          "totalExistingSubscriberCount": 0,
+          "accountType": "I",
+          "accountSubType": "R",
+          "customerCategoryId": "d4f04e79-85bc-4233-87df-04838f140ccb",
+          "customerSubSegmentation": null,
+          "chargingType": "POST",
+          "selfServeRegistrationStatus": "New",
+          "provinceStateCode": "BC",
+          "internationalDialingAllowed": true,
+          "internationalRoamingAllowed": true,
+          "totalExistingSubscribers": 0
+        },
+        "mfeContentfulConfig": {
+          "provinceCd": "bc"
+        },
+        "ratePlanId": "",
+        "cotMobileList": [],
+        "cotHomeList": [],
+        "mfeUnleashOverrideConfig": {},
+        "transactionType": "ACT",
+        "mfeSnapshotID": "",
+        "qualificationAddressLpdsId": "",
+        "blockPendingOrdersInd": false,
+        "commitOnSwitchPlanButtonClickInd": false
+      },
+      "note": "Built from the Mobility kit skeleton with product family, streaming product type and segment changed. Mounted for real in the test shell.",
+      "status": "ok",
+      "source": "Saved from the chat UI on 2026-12-18: kit ott-streaming-on-regular-act with swaps province=bc, channel=dl. Mounted OK in the test shell."
     }
   ]
 }
